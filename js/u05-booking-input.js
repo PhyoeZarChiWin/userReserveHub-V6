@@ -36,7 +36,7 @@
       }
 
       root.innerHTML =
-      '<div style="padding-bottom:90px;" class="page">' +
+      '<div style="padding-bottom:30px;" class="page">' +
         '<div class="flow-back">' +
           '<button class="back-btn" data-nav-back="U04" aria-label="Back to slot picker">' + RH.icon('arrow-left') + '</button>' +
           '<div><h1 class="black" style="font-size:22px;">Complete your reservation</h1>' +
@@ -102,22 +102,16 @@
             '<p class="micro t-faint t-center">Free cancellation up to 24 hours before your reservation.</p>' +
           '</div></aside>' +
         '</div>' +
-
-        /* Mobile bar */
-        '<div class="actionbar">' +
-          '<div><span class="micro t-muted" style="display:block;" id="bar-meta"></span>' +
-          '<strong style="color:var(--burgundy);font-size:16px;" id="bar-total-m"></strong></div>' +
-          '<button class="btn btn-primary" id="review-booking-mobile">Review Booking</button>' +
-        '</div>' +
       '</div>';
 
       function paintTotals() {
         var t = totals();
-        document.getElementById('promo-line').style.display = form.promo ? '' : 'none';
-        document.getElementById('promo-amt').textContent = t.disc;
-        document.getElementById('total-amt').textContent = '$' + t.total;
-        document.getElementById('bar-total-m').textContent = '$' + t.total;
-        document.getElementById('bar-meta').textContent = draft.date + ' · ' + draft.guests + ' guests';
+        var promoLine = document.getElementById('promo-line');
+        var promoAmt = document.getElementById('promo-amt');
+        var totalAmt = document.getElementById('total-amt');
+        if (promoLine) promoLine.style.display = form.promo ? '' : 'none';
+        if (promoAmt) promoAmt.textContent = t.disc;
+        if (totalAmt) totalAmt.textContent = '$' + t.total;
       }
       paintTotals();
 
@@ -147,8 +141,8 @@
         }) });
         RH.router.navigate('U06');
       }
-      document.getElementById('review-booking').addEventListener('click', goNext);
-      document.getElementById('review-booking-mobile').addEventListener('click', goNext);
+      var reviewBtn = document.getElementById('review-booking');
+      if (reviewBtn) reviewBtn.addEventListener('click', goNext);
     }
   });
 })(window.RH = window.RH || {});

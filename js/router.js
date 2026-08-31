@@ -72,6 +72,23 @@
     render: function (id) {
       if (!outlet) outlet = document.getElementById(this.outletId);
       if (!routes[id]) id = 'U01';
+
+      /* Authentication Guard: Protect member-only screens (U08 My Page, U09 Booking Detail, U20 Account Settings) */
+      var isLoggedIn = RH.store.get('isLoggedIn');
+      var isGuest = RH.store.get('isGuest') || ((RH.store.get('currentUser') && RH.store.get('currentUser').isGuest) === true);
+
+      if (!isLoggedIn && (id === 'U08' || id === 'U09' || id === 'U20')) {
+        RH.store.patch({ params: { redirectTo: id } });
+        id = 'U10';
+        suppressHash = true;
+        location.hash = '#/' + id;
+      } else if (isLoggedIn && isGuest && id === 'U08') {
+        RH.store.patch({ params: { redirectTo: 'U08' } });
+        id = 'U10';
+        suppressHash = true;
+        location.hash = '#/' + id;
+      }
+
       RH.store.patch({ view: id });
       RH.router.runCleanups();
       var def = routes[id];

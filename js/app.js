@@ -11,6 +11,7 @@
     favorites: ['lakeview-terrace', 'sakura-garden'],
     unreadNotifications: 2,
     announceDismissed: false,
+    currentLang: 'JA',
     selectedVenueId: RH.VENUES[0].id,
     selectedBookingId: null,
     latestBookingId: RH.BOOKINGS[0].id,

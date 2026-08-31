@@ -49,6 +49,11 @@
         twoFactor: false
       };
 
+      var showAllCuisines = false;
+      var showAllDietary = false;
+      var CUISINES_PREVIEW_LIMIT = 3;
+      var DIETARY_PREVIEW_LIMIT = 3;
+
       function render() {
         root.innerHTML =
           '<div class="page profile-page anim-up" style="max-width:640px;margin-inline:auto;padding-bottom:60px;">' +
@@ -175,29 +180,57 @@
                   '</div>' +
                 '</div>' +
 
-                '<div class="field">' +
-                  '<label>Favorite Cuisines &amp; Experiences</label>' +
-                  '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;" id="u20-cuisine-wrap">' +
-                    CUISINE_OPTIONS.map(function (c) {
-                      var active = (user.cuisines || []).indexOf(c) !== -1;
-                      return '<button type="button" class="diet-chip' + (active ? ' is-active' : '') + '" data-c-item="' + c + '">' +
-                        (active ? '✓ ' : '+ ') + c +
-                      '</button>';
-                    }).join('') +
-                  '</div>' +
-                '</div>' +
+                (function () {
+                  var visibleCuisines = showAllCuisines ? CUISINE_OPTIONS : CUISINE_OPTIONS.slice(0, CUISINES_PREVIEW_LIMIT);
+                  var remainingCuisines = CUISINE_OPTIONS.length - CUISINES_PREVIEW_LIMIT;
 
-                '<div class="field">' +
-                  '<label>Dietary Restrictions &amp; Allergies</label>' +
-                  '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;" id="u20-diet-wrap">' +
-                    DIETARY_OPTIONS.map(function (d) {
-                      var active = (user.dietary || []).indexOf(d) !== -1;
-                      return '<button type="button" class="diet-chip' + (active ? ' is-active' : '') + '" data-d-item="' + d + '">' +
-                        (active ? '✓ ' : '+ ') + d +
-                      '</button>';
-                    }).join('') +
-                  '</div>' +
-                '</div>' +
+                  var visibleDietary = showAllDietary ? DIETARY_OPTIONS : DIETARY_OPTIONS.slice(0, DIETARY_PREVIEW_LIMIT);
+                  var remainingDietary = DIETARY_OPTIONS.length - DIETARY_PREVIEW_LIMIT;
+
+                  return (
+                    '<div class="field">' +
+                      '<label>Favorite Cuisines &amp; Experiences</label>' +
+                      '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px;" id="u20-cuisine-wrap">' +
+                        visibleCuisines.map(function (c) {
+                          var active = (user.cuisines || []).indexOf(c) !== -1;
+                          return '<button type="button" class="diet-chip' + (active ? ' is-active' : '') + '" data-c-item="' + c + '">' +
+                            (active ? '✓ ' : '+ ') + c +
+                          '</button>';
+                        }).join('') +
+                        (!showAllCuisines && remainingCuisines > 0
+                          ? '<button type="button" class="diet-chip" id="btn-toggle-cuisines" style="background:#FFF1F2;color:var(--burgundy);border:1px solid #FECDD3;font-weight:700;">' +
+                              '+' + remainingCuisines + ' more' +
+                            '</button>'
+                          : (showAllCuisines && remainingCuisines > 0
+                              ? '<button type="button" class="diet-chip" id="btn-toggle-cuisines" style="background:#F1F5F9;color:var(--text-muted);border:1px solid #E2E8F0;font-weight:600;">' +
+                                  'Show less' +
+                                '</button>'
+                              : '')) +
+                      '</div>' +
+                    '</div>' +
+
+                    '<div class="field">' +
+                      '<label>Dietary Restrictions &amp; Allergies</label>' +
+                      '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px;" id="u20-diet-wrap">' +
+                        visibleDietary.map(function (d) {
+                          var active = (user.dietary || []).indexOf(d) !== -1;
+                          return '<button type="button" class="diet-chip' + (active ? ' is-active' : '') + '" data-d-item="' + d + '">' +
+                            (active ? '✓ ' : '+ ') + d +
+                          '</button>';
+                        }).join('') +
+                        (!showAllDietary && remainingDietary > 0
+                          ? '<button type="button" class="diet-chip" id="btn-toggle-dietary" style="background:#FFF1F2;color:var(--burgundy);border:1px solid #FECDD3;font-weight:700;">' +
+                              '+' + remainingDietary + ' more' +
+                            '</button>'
+                          : (showAllDietary && remainingDietary > 0
+                              ? '<button type="button" class="diet-chip" id="btn-toggle-dietary" style="background:#F1F5F9;color:var(--text-muted);border:1px solid #E2E8F0;font-weight:600;">' +
+                                  'Show less' +
+                                '</button>'
+                              : '')) +
+                      '</div>' +
+                    '</div>'
+                  );
+                })() +
 
                 '<div class="field">' +
                   '<label for="u20-notes">Maître d\' Special Greeting Notes</label>' +
@@ -350,6 +383,28 @@
         var btnResetProf = document.getElementById('btn-cancel-profile');
         if (btnResetProf) {
           btnResetProf.addEventListener('click', function () {
+            render();
+          });
+        }
+
+        // Toggle Show More for Cuisines
+        var btnToggleCuisines = document.getElementById('btn-toggle-cuisines');
+        if (btnToggleCuisines) {
+          btnToggleCuisines.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            showAllCuisines = !showAllCuisines;
+            render();
+          });
+        }
+
+        // Toggle Show More for Dietary
+        var btnToggleDietary = document.getElementById('btn-toggle-dietary');
+        if (btnToggleDietary) {
+          btnToggleDietary.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            showAllDietary = !showAllDietary;
             render();
           });
         }

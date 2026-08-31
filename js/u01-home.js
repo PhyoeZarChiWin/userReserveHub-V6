@@ -51,8 +51,8 @@
                 '<h1 class="hero-title">Reserve the Best <span class="hero-highlight">Restaurants</span></h1>' +
                 '<p class="hero-desc">Discover top-rated dining spots, view real-time table availability, and secure your reservation instantly.</p>' +
                 '<div class="hero-perks">' +
-                  '<span class="hero-perk"><span class="perk-ico perk-zap">⚡</span><span>Instant Hold</span></span>' +
                   '<span class="hero-perk"><span class="perk-ico perk-card">💳</span><span>No Prepayment</span></span>' +
+                  '<span class="hero-perk-divider" aria-hidden="true">•</span>' +
                   '<span class="hero-perk"><span class="perk-ico perk-award">🎖</span><span>Concierge Support</span></span>' +
                 '</div>' +
               '</div>' +
@@ -183,7 +183,7 @@
             '<div>' +
               '<h2 class="section-title" style="display:flex;align-items:center;gap:10px;"><span style="font-size:26px;">🍲</span>Authentic Myanmar Food &amp; Cuisines</h2>' +
             '</div>' +
-            '<button class="link-arrow" id="mm-see-all" style="white-space:nowrap;">See all Myanmar venues ' + RH.icon('chevron-right') + '</button>' +
+            '<button class="link-arrow" id="mm-see-all" style="white-space:nowrap;">See all Myanmar Food ' + RH.icon('chevron-right') + '</button>' +
           '</div>' +
           '<div class="hscroll" id="mm-tabs" style="padding:16px 0 14px;"></div>' +
           '<h3 class="mm-subcat" id="mm-subcat"></h3>' +

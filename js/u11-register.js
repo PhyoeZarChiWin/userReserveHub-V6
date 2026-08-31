@@ -2,26 +2,10 @@
 (function (RH) {
   'use strict';
 
-  var CUISINES_PREFS = [
-    { id: 'fine-dining', label: 'Fine Dining' },
-    { id: 'myanmar', label: 'Authentic Myanmar' },
-    { id: 'french', label: 'French & European' },
-    { id: 'japanese', label: 'Japanese & Omakase' },
-    { id: 'italian', label: 'Italian & Wine Bar' },
-    { id: 'rooftop', label: 'Rooftop & Sunset' },
-    { id: 'lakeview', label: 'Lakeview & Waterfront' }
-  ];
-
-  var DIETARY_PREFS = [
-    'None / All', 'Vegetarian', 'Gluten-Free', 'Halal', 'No Pork', 'No Beef', 'Pescatarian'
-  ];
-
   RH.registerScreen('U11', {
     title: 'Member Registration',
     render: function (root) {
       var store = RH.store;
-      var selectedCuisines = ['fine-dining', 'myanmar'];
-      var selectedDiets = ['None / All'];
 
       function render() {
         root.innerHTML =
@@ -126,35 +110,6 @@
                   '</div>' +
                 '</div>' +
 
-                /* Dining Preferences */
-                '<div class="field" style="margin-top:2px;">' +
-                  '<label style="display:flex;justify-content:space-between;align-items:center;">' +
-                    '<span>Favorite Dining Styles (Optional)</span>' +
-                    '<span class="micro t-muted">Select all that apply</span>' +
-                  '</label>' +
-                  '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;" id="cuisine-chips">' +
-                    CUISINES_PREFS.map(function (c) {
-                      var active = selectedCuisines.indexOf(c.id) !== -1;
-                      return '<button type="button" class="diet-chip' + (active ? ' is-active' : '') + '" data-cuisine="' + c.id + '">' +
-                        (active ? '✓ ' : '+ ') + c.label +
-                      '</button>';
-                    }).join('') +
-                  '</div>' +
-                '</div>' +
-
-                /* Dietary Restrictions */
-                '<div class="field">' +
-                  '<label>Default Dietary Preferences</label>' +
-                  '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;" id="diet-chips">' +
-                    DIETARY_PREFS.map(function (d) {
-                      var active = selectedDiets.indexOf(d) !== -1;
-                      return '<button type="button" class="diet-chip' + (active ? ' is-active' : '') + '" data-diet="' + d + '">' +
-                        (active ? '✓ ' : '+ ') + d +
-                      '</button>';
-                    }).join('') +
-                  '</div>' +
-                '</div>' +
-
                 /* Terms Agreement */
                 '<div class="auth-terms" style="margin-top:4px;">' +
                   '<label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--text-muted);cursor:pointer;">' +
@@ -232,64 +187,6 @@
                 '<button class="btn btn-primary" data-modal-close>Understood</button>' +
               '</div>'
             );
-          });
-        }
-
-        /* Toggle cuisine tags */
-        var cWrap = document.getElementById('cuisine-chips');
-        if (cWrap) {
-          cWrap.addEventListener('click', function (e) {
-            var btn = e.target.closest('[data-cuisine]');
-            if (!btn) return;
-            var cid = btn.getAttribute('data-cuisine');
-            var idx = selectedCuisines.indexOf(cid);
-            if (idx === -1) {
-              selectedCuisines.push(cid);
-              btn.classList.add('is-active');
-              btn.textContent = '✓ ' + btn.textContent.replace(/^(\+ |✓ )/, '');
-            } else {
-              selectedCuisines.splice(idx, 1);
-              btn.classList.remove('is-active');
-              btn.textContent = '+ ' + btn.textContent.replace(/^(\+ |✓ )/, '');
-            }
-          });
-        }
-
-        /* Toggle diet tags */
-        var dWrap = document.getElementById('diet-chips');
-        if (dWrap) {
-          dWrap.addEventListener('click', function (e) {
-            var btn2 = e.target.closest('[data-diet]');
-            if (!btn2) return;
-            var did = btn2.getAttribute('data-diet');
-            if (did === 'None / All') {
-              selectedDiets = ['None / All'];
-              dWrap.querySelectorAll('[data-diet]').forEach(function (el) {
-                el.classList.remove('is-active');
-                el.textContent = '+ ' + el.textContent.replace(/^(\+ |✓ )/, '');
-              });
-              btn2.classList.add('is-active');
-              btn2.textContent = '✓ None / All';
-              return;
-            }
-            var noneBtn = dWrap.querySelector('[data-diet="None / All"]');
-            if (noneBtn) {
-              noneBtn.classList.remove('is-active');
-              noneBtn.textContent = '+ None / All';
-            }
-            var noneIdx = selectedDiets.indexOf('None / All');
-            if (noneIdx !== -1) selectedDiets.splice(noneIdx, 1);
-
-            var idx2 = selectedDiets.indexOf(did);
-            if (idx2 === -1) {
-              selectedDiets.push(did);
-              btn2.classList.add('is-active');
-              btn2.textContent = '✓ ' + btn2.textContent.replace(/^(\+ |✓ )/, '');
-            } else {
-              selectedDiets.splice(idx2, 1);
-              btn2.classList.remove('is-active');
-              btn2.textContent = '+ ' + btn2.textContent.replace(/^(\+ |✓ )/, '');
-            }
           });
         }
 

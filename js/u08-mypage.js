@@ -5,16 +5,52 @@
   RH.registerScreen('U08', {
     title: 'My Page',
     render: function (root, params) {
+      var isLoggedIn = RH.store.get('isLoggedIn');
+      var isGuest = RH.store.get('isGuest') || ((RH.store.get('currentUser') && RH.store.get('currentUser').isGuest) === true);
+      if (!isLoggedIn || isGuest) {
+        RH.router.navigate('U10', { redirectTo: 'U08' });
+        return;
+      }
+
+      var user = RH.store.get('currentUser') || {
+        name: 'Phyo Win',
+        email: 'phyo.win@example.com',
+        phone: '+95 9 798 123 456',
+        avatarInitials: 'P',
+        membershipTier: 'VIP Concierge Member',
+        memberSince: '2025',
+        city: 'Yangon, Myanmar',
+        isGuest: false
+      };
+      var initial = user.avatarInitials || (user.name ? user.name.charAt(0).toUpperCase() : 'P');
+      var displayName = user.name || 'Guest Diner';
+      var displayContact = user.phone ? user.phone : (user.email || 'Phone verified');
+      var displaySub = user.isGuest
+        ? 'Guest Access · Instant Table Manager'
+        : ('Member since ' + (user.memberSince || '2025') + ' · ' + (user.city || 'Yangon, Myanmar'));
+
       root.innerHTML =
         '<div class="page profile-page anim-up">' +
 
           /* 1. Top Profile Hero Card */
           '<div class="profile-hero-card">' +
-            '<div class="profile-big-avatar">P</div>' +
-            '<h1 class="profile-name">Phyo Win</h1>' +
-            '<p class="profile-email">phyo.win@example.com</p>' +
-            '<p class="profile-sub">Member since 2025 · Yangon, Myanmar</p>' +
+            '<div class="profile-big-avatar">' + initial + '</div>' +
+            '<h1 class="profile-name">' + displayName + '</h1>' +
+            '<p class="profile-email">' + displayContact + '</p>' +
+            '<p class="profile-sub">' + displaySub + '</p>' +
           '</div>' +
+
+          /* Guest Upgrade Notice if guest */
+          (user.isGuest ?
+            '<div style="background:var(--cream);border:1px solid rgba(197,155,109,0.35);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow-xs);">' +
+              '<div>' +
+                '<span class="badge" style="background:#FEF3C7;color:#92400E;border-color:#FDE68A;margin-bottom:4px;">Guest Session</span>' +
+                '<p style="font-size:12.5px;color:var(--ink);margin:2px 0 0;font-weight:600;">Signed in with phone: ' + user.phone + '</p>' +
+                '<p class="micro t-muted" style="margin:2px 0 0;">Create a full account for VIP discounts &amp; reward points.</p>' +
+              '</div>' +
+              '<button type="button" class="btn btn-primary btn-sm" data-nav="U11" style="font-size:12px;padding:7px 14px;white-space:nowrap;">Upgrade Free</button>' +
+            '</div>'
+            : '') +
 
           /* 2. Action Menu Card */
           '<div class="profile-menu-card">' +

@@ -198,7 +198,11 @@ input[type="date"].input {
   color: var(--text-secondary);
   pointer-events: none;
 }
-.input-wrap .input { padding-left: 34px; }
+.input-wrap .input,
+.input-wrap .select,
+.input-wrap select {
+  padding-left: 36px;
+}
 .input-wrap.has-pwd-toggle .input { padding-right: 42px; }
 .pwd-toggle-btn {
   position: absolute;

@@ -44,6 +44,71 @@
     );
   };
 
+  /* ---------------- Languages & Flags ---------------- */
+  RH.LANGUAGES = [
+    {
+      code: 'EN',
+      name: 'English',
+      subtitle: 'English · Global',
+      flagSvg: '<svg viewBox="0 0 32 32" class="lang-flag-svg" width="22" height="22" aria-hidden="true"><defs><clipPath id="uk-flag-c"><circle cx="16" cy="16" r="15"/></clipPath></defs><g clip-path="url(#uk-flag-c)"><rect width="32" height="32" fill="#012169"/><path d="M0 0 L32 32 M32 0 L0 32" stroke="#ffffff" stroke-width="5.5"/><path d="M0 0 L32 32 M32 0 L0 32" stroke="#C8102E" stroke-width="3"/><path d="M16 0 V32 M0 16 H32" stroke="#ffffff" stroke-width="8"/><path d="M16 0 V32 M0 16 H32" stroke="#C8102E" stroke-width="4.8"/></g><circle cx="16" cy="16" r="15" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="1"/></svg>'
+    },
+    {
+      code: 'MY',
+      name: 'မြန်မာဘာသာ',
+      subtitle: 'Myanmar · Myanmar',
+      flagSvg: '<svg viewBox="0 0 32 32" class="lang-flag-svg" width="22" height="22" aria-hidden="true"><defs><clipPath id="mm-flag-c"><circle cx="16" cy="16" r="15"/></clipPath></defs><g clip-path="url(#mm-flag-c)"><rect x="0" y="0" width="32" height="11" fill="#FECB00"/><rect x="0" y="10.5" width="32" height="11" fill="#34B233"/><rect x="0" y="21" width="32" height="11" fill="#EA2839"/><polygon points="16,8 18.2,14.5 25,14.5 19.5,18.5 21.6,25 16,21 10.4,25 12.5,18.5 7,14.5 13.8,14.5" fill="#FFFFFF"/></g><circle cx="16" cy="16" r="15" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="1"/></svg>'
+    },
+    {
+      code: 'JA',
+      name: '日本語',
+      subtitle: 'Japanese · Japan',
+      flagSvg: '<svg viewBox="0 0 32 32" class="lang-flag-svg" width="22" height="22" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#FFFFFF" stroke="rgba(0,0,0,0.15)" stroke-width="1"/><circle cx="16" cy="16" r="6.2" fill="#BC002D"/></svg>'
+    }
+  ];
+
+  RH.getLangPickerHtml = function (idSuffix) {
+    var curCode = RH.store.get('currentLang') || 'JA';
+    var curLang = RH.LANGUAGES.find(function (l) { return l.code === curCode; }) || RH.LANGUAGES[2];
+    var suffix = idSuffix ? '-' + idSuffix : '';
+
+    var optionsHtml = RH.LANGUAGES.map(function (item) {
+      var isSelected = item.code === curCode;
+      return (
+        '<button type="button" class="lang-option-row' + (isSelected ? ' is-selected' : '') + '" data-select-lang="' + item.code + '" role="menuitem" aria-checked="' + (isSelected ? 'true' : 'false') + '">' +
+          '<span class="lang-opt-flag">' + item.flagSvg + '</span>' +
+          '<div class="lang-opt-body">' +
+            '<div class="lang-opt-name">' + item.name + '</div>' +
+            '<div class="lang-opt-sub">' + item.subtitle + '</div>' +
+          '</div>' +
+          (isSelected ? '<span class="lang-opt-check" aria-hidden="true">' + RH.icon('check') + '</span>' : '') +
+        '</button>'
+      );
+    }).join('');
+
+    return (
+      '<div class="lang-picker-wrap" id="lang-picker-wrap' + suffix + '">' +
+        '<button type="button" class="header-lang-btn" id="lang-btn' + suffix + '" data-toggle-lang="' + suffix + '" aria-haspopup="true" aria-expanded="false" aria-label="Display Language: ' + curLang.name + '" title="Display Language">' +
+          '<span class="lang-btn-flag">' + curLang.flagSvg + '</span>' +
+          '<span class="lang-btn-code">' + curLang.code + '</span>' +
+          '<span class="lang-btn-chevron">' + RH.icon('chevron-down', 'icon-xs') + '</span>' +
+        '</button>' +
+        '<div class="lang-dropdown-card" id="lang-dropdown' + suffix + '" role="menu" aria-label="Display Language">' +
+          '<div class="lang-dropdown-header">' +
+            '<div class="lang-header-titles">' +
+              '<h4 class="lang-dropdown-title">Display Language</h4>' +
+              '<p class="lang-dropdown-subtitle">Select UI language</p>' +
+            '</div>' +
+            '<span class="lang-badge-count">3</span>' +
+          '</div>' +
+          '<div class="lang-dropdown-divider"></div>' +
+          '<div class="lang-options-list">' +
+            optionsHtml +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  };
+
   /* ---------------- Navbar (desktop header + mobile drawer) ---------------- */
   RH.renderNavbar = function () {
     var st = RH.store;
@@ -71,6 +136,9 @@
 
     var isLoggedIn = st.get('isLoggedIn');
     var savedCount = (st.get('favorites') && st.get('favorites').length) || 0;
+    var userObj = st.get('currentUser') || { name: 'Phyo Win', avatarInitials: 'P' };
+    var userInitial = userObj.avatarInitials || (userObj.name ? userObj.name.charAt(0).toUpperCase() : 'P');
+    var userDisplayName = userObj.name || 'Member';
 
     var el = document.getElementById('navbar');
     el.innerHTML =
@@ -78,30 +146,35 @@
       '<div class="container"><div class="header-main">' +
         '<button class="brand" data-nav="U01" aria-label="ReserveHub home">' +
           '<span class="brand-logo"><span>R</span></span>' +
-          '<span><span class="brand-name">Reserve<em>Hub</em></span><span class="brand-sub">CONCIERGE BOOKINGS</span></span>' +
+          '<span class="brand-name">Reserve<em>Hub</em></span>' +
         '</button>' +
-        '<div class="header-search"><button data-nav="U02">' +
-          '<span style="display:inline-flex;align-items:center;gap:8px;">' + RH.icon('search', 'icon-sm') + 'Search restaurants, cuisine, suites…</span>' +
-          '<span class="kbd-hint">⌘K</span>' +
-        '</button></div>' +
         '<nav class="nav-links">' +
           link('Explore', 'U02', 'compass', 0) +
+          '<button class="nav-link" data-notifications title="Notifications">' +
+            RH.icon('bell', 'icon') + '<span>Notifications</span>' +
+            (unreadNotifications > 0 ? '<span class="nav-count" style="background:#EF4444;color:#fff;">' + unreadNotifications + '</span>' : '') +
+          '</button>' +
+          RH.getLangPickerHtml('desktop') +
           (isLoggedIn ?
             '<button class="nav-link" data-open-bookings-modal title="Concierge Table Manager">' +
               RH.icon('calendar', 'icon') + '<span>My Bookings</span>' +
               '<span class="nav-count">' + (bookingsCount > 0 ? bookingsCount : '2') + '</span>' +
             '</button>' +
             '<button class="profile-chip' + (view === 'U08' || view === 'U10' ? ' is-active' : '') + '" data-nav="U08">' +
-              '<span class="avatar-circle">P</span><span>Phyo Win</span>' +
+              '<span class="avatar-circle">' + userInitial + '</span><span>' + userDisplayName + '</span>' +
             '</button>'
             :
             '<button class="btn btn-gold btn-sm" data-nav="U10" style="margin-left:auto;">' + RH.icon('log-in', 'icon-sm') + '<span>Sign In</span></button>'
           ) +
         '</nav>' +
         '<div class="mobile-actions">' +
-          '<button class="icon-btn" data-nav="U02" aria-label="Search">' + RH.icon('search', 'icon-lg') + '</button>' +
+          RH.getLangPickerHtml('mobile') +
+          '<button class="icon-btn" data-notifications aria-label="Notifications" title="Notifications">' +
+            RH.icon('bell', 'icon-lg') +
+            (unreadNotifications > 0 ? '<span class="nav-count" style="background:#EF4444;color:#fff;">' + unreadNotifications + '</span>' : '') +
+          '</button>' +
           (isLoggedIn ?
-            '<button class="avatar-circle" data-nav="U08" style="width:32px;height:32px;cursor:pointer;">P</button>'
+            '<button class="avatar-circle" data-nav="U08" style="width:32px;height:32px;cursor:pointer;">' + userInitial + '</button>'
             :
             '<button class="btn btn-gold btn-sm" data-nav="U10" aria-label="Sign In">' + RH.icon('log-in', 'icon-sm') + '</button>'
           ) +
@@ -119,10 +192,74 @@
     }
   };
 
+  /* Global listener for language dropdown outside click & toggles */
+  document.addEventListener('click', function (e) {
+    var toggleBtn = e.target.closest('[data-toggle-lang]');
+    var selectBtn = e.target.closest('[data-select-lang]');
+
+    if (toggleBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      var wrap = toggleBtn.closest('.lang-picker-wrap');
+      var card = wrap ? wrap.querySelector('.lang-dropdown-card') : null;
+      var isOpen = card && card.classList.contains('is-open');
+
+      /* Close any other open dropdowns first */
+      document.querySelectorAll('.lang-dropdown-card.is-open').forEach(function (d) {
+        d.classList.remove('is-open');
+      });
+      document.querySelectorAll('.header-lang-btn.is-open').forEach(function (b) {
+        b.classList.remove('is-open');
+        b.setAttribute('aria-expanded', 'false');
+      });
+
+      if (!isOpen && card) {
+        card.classList.add('is-open');
+        toggleBtn.classList.add('is-open');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+      }
+      return;
+    }
+
+    if (selectBtn) {
+      e.preventDefault();
+      var code = selectBtn.getAttribute('data-select-lang');
+      var targetLang = RH.LANGUAGES.find(function (l) { return l.code === code; });
+      RH.store.patch({ currentLang: code });
+      if (targetLang) {
+        RH.toast('Display language changed to ' + targetLang.name + ' (' + targetLang.subtitle + ')');
+      }
+      RH.renderNavbar();
+      return;
+    }
+
+    /* Clicking outside language picker */
+    if (!e.target.closest('.lang-picker-wrap')) {
+      document.querySelectorAll('.lang-dropdown-card.is-open').forEach(function (d) {
+        d.classList.remove('is-open');
+      });
+      document.querySelectorAll('.header-lang-btn.is-open').forEach(function (b) {
+        b.classList.remove('is-open');
+        b.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.lang-dropdown-card.is-open').forEach(function (d) {
+        d.classList.remove('is-open');
+      });
+      document.querySelectorAll('.header-lang-btn.is-open').forEach(function (b) {
+        b.classList.remove('is-open');
+        b.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+
   /* ---------------- Bottom tab bar ---------------- */
   RH.renderBottomTabs = function () {
     var view = RH.store.get('view');
-    var isLoggedIn = RH.store.get('isLoggedIn');
     var savedCount = (RH.store.get('favorites') && RH.store.get('favorites').length) || 0;
     var bookingsCount = RH.store.get('bookings').filter(function (b) {
       return b.status === 'Confirmed' || b.status === 'Pending';
@@ -143,13 +280,11 @@
       '<div class="tabs-inner">' +
         tab('U01', 'Home', 'home', 0) +
         tab('U02', 'Explore', 'compass', 0, view === 'U03' || view === 'U04' || view === 'U05' || view === 'U06' || view === 'U07') +
-        (isLoggedIn ?
-          '<button class="tab" data-open-favorites aria-label="Saved Tables">' +
-            '<span class="tab-badge-wrap">' + RH.icon('heart', '', { filled: savedCount > 0 }) +
-            (savedCount > 0 ? '<span class="tab-badge">' + savedCount + '</span>' : '') + '</span>' +
-            '<span>Favorites</span>' +
-          '</button>' : ''
-        ) +
+        '<button class="tab" data-open-favorites aria-label="Saved Tables">' +
+          '<span class="tab-badge-wrap">' + RH.icon('heart', '', { filled: savedCount > 0 }) +
+          (savedCount > 0 ? '<span class="tab-badge">' + savedCount + '</span>' : '') + '</span>' +
+          '<span>Favorites</span>' +
+        '</button>' +
         tab('U08', 'My Page', 'user', bookingsCount > 0 ? bookingsCount : null, view === 'U08' || view === 'U09' || view === 'U10') +
       '</div>';
   };
@@ -168,14 +303,12 @@
               '<span class="brand-name" style="color:#fff;">Reserve<em style="color:var(--gold);">Hub</em></span></div>' +
             '<p style="line-height:1.6;max-width:380px;">The premier reservation and venue concierge for fine dining, luxury event halls, private boardrooms, and curated culinary experiences.</p>' +
             '<p class="footer-note">' + RH.icon('shield-check') + '<span>100% Instant Confirmation &amp; Verified Partner Venues</span></p>' +
-            (isLoggedIn ?
-              '<div style="margin-top:16px;">' +
-                '<button type="button" class="btn btn-outline btn-sm" data-open-favorites style="color:#FAF7F2;border-color:rgba(255,255,255,0.25);font-size:13px;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:var(--r-md);">' +
-                  '<span style="color:#F43F5E;display:inline-flex;">' + RH.icon('heart', 'icon-sm', { filled: true }) + '</span>' +
-                  '<span>Saved Tables &amp; Favorites (' + savedCount + ')</span>' +
-                '</button>' +
-              '</div>' : ''
-            ) +
+            '<div style="margin-top:16px;">' +
+              '<button type="button" class="btn btn-outline btn-sm" data-open-favorites style="color:#FAF7F2;border-color:rgba(255,255,255,0.25);font-size:13px;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:var(--r-md);">' +
+                '<span style="color:#F43F5E;display:inline-flex;">' + RH.icon('heart', 'icon-sm', { filled: true }) + '</span>' +
+                '<span>Saved Tables &amp; Favorites (' + savedCount + ')</span>' +
+              '</button>' +
+            '</div>' +
           '</div>' +
           '<div class="footer-col"><h3>Explore</h3><ul>' +
             '<li><button data-cat-nav="Restaurants">Fine Dining &amp; Restaurants</button></li>' +
@@ -185,14 +318,11 @@
           '</ul></div>' +
           '<div class="footer-col"><h3>Reservations</h3><ul>' +
             '<li><button data-nav="U08">My Active Bookings</button></li>' +
-            (isLoggedIn ?
-              '<li><button data-open-favorites style="display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:rgba(250,247,242,0.75);font:inherit;cursor:pointer;padding:0;">' +
-                '<span style="color:#F43F5E;">' + RH.icon('heart', 'icon-xs', { filled: true }) + '</span>' +
-                '<span>Favorite Venues (' + savedCount + ')</span>' +
-              '</button></li>'
-              :
-              '<li><button data-nav="U10">Member Login</button></li>'
-            ) +
+            '<li><button data-open-favorites style="display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:rgba(250,247,242,0.75);font:inherit;cursor:pointer;padding:0;">' +
+              '<span style="color:#F43F5E;">' + RH.icon('heart', 'icon-xs', { filled: true }) + '</span>' +
+              '<span>Favorite Venues (' + savedCount + ')</span>' +
+            '</button></li>' +
+            (isLoggedIn ? '' : '<li><button data-nav="U10">Member Login</button></li>') +
             '<li><span style="color:#94A3B8;cursor:default;">Venue Partner Portal</span></li>' +
           '</ul></div>' +
           '<div class="footer-col"><h3>Concierge</h3><div class="footer-contact">' +

@@ -25,7 +25,7 @@
       var total = Math.max(0, sub - disc);
 
       root.innerHTML =
-      '<div style="padding-bottom:90px;" class="page" >' +
+      '<div style="padding-bottom:30px;" class="page">' +
         '<div class="flow-back">' +
           '<button class="back-btn" data-nav-back="U05" aria-label="Back to booking input">' + RH.icon('arrow-left') + '</button>' +
           '<div><h1 class="black" style="font-size:22px;">Confirm your booking</h1>' +
@@ -93,16 +93,6 @@
             '<p class="micro t-faint t-center">Free cancellation up to 24 hours before your reservation.</p>' +
           '</div></aside>' +
         '</div>' +
-
-        /* Mobile bar */
-        '<div class="actionbar">' +
-          '<div><span class="micro t-muted" style="display:block;">' + draft.date + ' · ' + draft.time + ' · ' + draft.guests + ' guests</span>' +
-          '<strong style="color:var(--burgundy);font-size:16px;">$' + total + '</strong></div>' +
-          '<div style="display:flex;gap:8px;">' +
-            '<button class="back-btn" data-nav-back="U05" aria-label="Edit booking">' + RH.icon('pencil') + '</button>' +
-            '<button class="btn btn-primary" id="confirm-booking-mobile">Confirm Booking</button>' +
-          '</div>' +
-        '</div>' +
       '</div>';
 
       function confirmBooking() {
@@ -139,8 +129,8 @@
         RH.router.navigate('U07');
       }
 
-      document.getElementById('confirm-booking').addEventListener('click', confirmBooking);
-      document.getElementById('confirm-booking-mobile').addEventListener('click', confirmBooking);
+      var confirmBtn = document.getElementById('confirm-booking');
+      if (confirmBtn) confirmBtn.addEventListener('click', confirmBooking);
     }
   });
 })(window.RH = window.RH || {});
