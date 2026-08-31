@@ -1,0 +1,258 @@
+/* ReserveHub — shared chrome: navbar, bottom tabs, footer, venue card */
+(function (RH) {
+  'use strict';
+
+  /* ---------------- Venue card (U01 popular + U02 results) ---------------- */
+  RH.venueCard = function (v, opts) {
+    opts = opts || {};
+    var fav = RH.store.get('favorites').indexOf(v.id) !== -1;
+    var slots = (opts.showDistance ? '<span class="vc-dist">' + RH.icon('map-pin', 'icon-sm') + v.distanceKm + ' km away</span>' : '');
+    var maxSlots = 2;
+    var slotChips = v.slots.slice(0, maxSlots).map(function (s) {
+      return '<span class="slot-chip">' + RH.icon('clock', 'icon-sm') + s + '</span>';
+    }).join('');
+    var extraSlots = !opts.showDistance && v.slots.length > maxSlots
+      ? '<span class="badge" style="letter-spacing:0;background:rgba(122,31,43,0.08);color:var(--burgundy);border:1px solid rgba(122,31,43,0.18);font-weight:700;">+' + (v.slots.length - maxSlots) + '</span>' : '';
+    return (
+      '<article class="venue-card card-hover">' +
+        '<div class="vc-media">' +
+          '<img src="' + v.image + '" alt="' + v.name + '" loading="lazy" data-img-fallback="' + v.name + '">' +
+          '<span class="vc-cat">' + v.category + '</span>' + slots +
+          '<button class="vc-fav' + (fav ? ' is-fav' : '') + '" data-fav="' + v.id + '" aria-label="Toggle favorite for ' + v.name + '">' +
+            RH.icon('heart', 'icon', { filled: fav }) +
+          '</button>' +
+        '</div>' +
+        '<div class="vc-body">' +
+          '<div>' +
+            '<h3 class="clamp1"><a class="vc-title" href="#/U03" data-open-venue="' + v.id + '">' + v.name + '</a></h3>' +
+            '<p style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:#64748b;">' +
+              '<span class="rating-pill">' + RH.icon('star') + v.rating + '</span>' +
+              '<span>· ' + v.reviewsCount + ' reviews</span>' +
+            '</p>' +
+            (opts.showLocation !== false
+              ? '<p class="vc-meta clamp1" style="margin-top:4px;">' + RH.icon('map-pin') + v.location + '</p>'
+              : '') +
+          '</div>' +
+          '<div class="vc-slots">' + slotChips + extraSlots + '</div>' +
+          '<div class="vc-foot">' +
+            '<div><span class="vc-price-label">' + (opts.priceLabel || 'Base Price') + '</span>' +
+            '<span class="vc-price">$' + v.basePrice + ' <small>/ visit</small></span></div>' +
+            '<button class="btn btn-primary btn-sm" data-open-venue="' + v.id + '">Book Now</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>'
+    );
+  };
+
+  /* ---------------- Navbar (desktop header + mobile drawer) ---------------- */
+  RH.renderNavbar = function () {
+    var st = RH.store;
+    var view = st.get('view');
+    var unreadNotifications = RH.store.get('unreadNotifications') || 0;
+    var bookingsCount = st.get('bookings').filter(function (b) {
+      return b.status === 'Confirmed' || b.status === 'Pending';
+    }).length;
+
+    var link = function (label, target, iconName, count) {
+      var active = view === target;
+      return (
+        '<button class="nav-link' + (active ? ' is-active' : '') + '" data-nav="' + target + '">' +
+          RH.icon(iconName, 'icon') + '<span>' + label + '</span>' +
+          (count > 0 ? '<span class="nav-count">' + count + '</span>' : '') +
+        '</button>'
+      );
+    };
+
+    var announceHtml = st.get('announceDismissed') ? '' :
+      '<div class="announce-bar" id="announce-bar">' +
+        '<span class="announce-body"><span style="display:inline-flex;align-items:center;gap:6px;vertical-align:middle;color:var(--gold);font-weight:700;">' + RH.icon('sparkles', 'icon-sm') + 'Special Dining Privilege:</span>&nbsp;Get 20% off lunch bookings across Yangon &amp; Mandalay with code <strong class="t-gold">LUNCH20</strong></span>' +
+        '<button type="button" class="announce-close" id="announce-close" aria-label="Close announcement">' + RH.icon('x', 'icon-sm') + '</button>' +
+      '</div>';
+
+    var isLoggedIn = st.get('isLoggedIn');
+    var savedCount = (st.get('favorites') && st.get('favorites').length) || 2;
+
+    var el = document.getElementById('navbar');
+    el.innerHTML =
+      announceHtml +
+      '<div class="container"><div class="header-main">' +
+        '<button class="brand" data-nav="U01" aria-label="ReserveHub home">' +
+          '<span class="brand-logo"><span>R</span></span>' +
+          '<span><span class="brand-name">Reserve<em>Hub</em></span><span class="brand-sub">CONCIERGE BOOKINGS</span></span>' +
+        '</button>' +
+        '<div class="header-search"><button data-nav="U02">' +
+          '<span style="display:inline-flex;align-items:center;gap:8px;">' + RH.icon('search', 'icon-sm') + 'Search restaurants, cuisine, suites…</span>' +
+          '<span class="kbd-hint">⌘K</span>' +
+        '</button></div>' +
+        '<nav class="nav-links">' +
+          link('Explore', 'U02', 'compass', 0) +
+          (isLoggedIn ?
+            '<button class="nav-link" data-open-bookings-modal title="Concierge Table Manager">' +
+              RH.icon('calendar', 'icon') + '<span>My Bookings</span>' +
+              '<span class="nav-count">' + (bookingsCount > 0 ? bookingsCount : '2') + '</span>' +
+            '</button>' +
+            '<button class="icon-btn header-heart-btn" data-open-favorites title="Saved Tables" aria-label="Saved Tables">' +
+              RH.icon('heart', 'icon-lg') + '<span class="nav-count">' + savedCount + '</span>' +
+            '</button>' +
+            '<button class="profile-chip' + (view === 'U08' || view === 'U10' ? ' is-active' : '') + '" data-nav="U08">' +
+              '<span class="avatar-circle">P</span><span>Phyo Win</span>' +
+            '</button>'
+            :
+            '<button class="btn btn-gold btn-sm" data-nav="U10" style="margin-left:auto;">' + RH.icon('log-in', 'icon-sm') + '<span>Sign In</span></button>'
+          ) +
+        '</nav>' +
+        '<div class="mobile-actions">' +
+          '<button class="icon-btn" data-nav="U02" aria-label="Search">' + RH.icon('search', 'icon-lg') + '</button>' +
+          (isLoggedIn ?
+            '<button class="icon-btn header-heart-btn" data-open-favorites aria-label="Saved Tables">' +
+              RH.icon('heart', 'icon-lg') + '<span class="nav-count">' + savedCount + '</span>' +
+            '</button>' +
+            '<button class="avatar-circle" data-nav="U08" style="width:32px;height:32px;cursor:pointer;">P</button>'
+            :
+            '<button class="btn btn-gold btn-sm" data-nav="U10" aria-label="Sign In">' + RH.icon('log-in', 'icon-sm') + '</button>'
+          ) +
+        '</div>' +
+      '</div></div>';
+
+    /* Announce bar close */
+    var announceClose = document.getElementById('announce-close');
+    if (announceClose) {
+      announceClose.addEventListener('click', function () {
+        var bar = document.getElementById('announce-bar');
+        if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+        st.patch({ announceDismissed: true });
+      });
+    }
+  };
+
+  /* ---------------- Bottom tab bar ---------------- */
+  RH.renderBottomTabs = function () {
+    var view = RH.store.get('view');
+    var bookingsCount = RH.store.get('bookings').filter(function (b) {
+      return b.status === 'Confirmed' || b.status === 'Pending';
+    }).length;
+
+    var tab = function (target, label, iconName, badge, alsoActive) {
+      var active = view === target || alsoActive === true;
+      return (
+        '<button class="tab' + (active ? ' is-active' : '') + '" data-nav="' + target + '" aria-label="' + label + '">' +
+          '<span class="' + (badge ? 'tab-badge-wrap' : '') + '">' + RH.icon(iconName, '', {}) +
+          (badge ? '<span class="tab-badge">' + badge + '</span>' : '') + '</span>' +
+          '<span>' + label + '</span>' +
+        '</button>'
+      );
+    };
+
+    document.getElementById('bottom-tabs').innerHTML =
+      '<div class="tabs-inner">' +
+        tab('U01', 'Home', 'home', 0) +
+        tab('U02', 'Explore', 'compass', 0, view === 'U03' || view === 'U04' || view === 'U05' || view === 'U06' || view === 'U07') +
+        tab('U08', 'My Page', 'user', bookingsCount > 0 ? bookingsCount : null, view === 'U08' || view === 'U09' || view === 'U10') +
+      '</div>';
+  };
+
+  /* ---------------- Footer ---------------- */
+  RH.renderFooter = function () {
+    var el = document.getElementById('footer');
+    el.innerHTML =
+      '<div class="site-footer"><div class="container">' +
+        '<div class="footer-grid">' +
+          '<div>' +
+            '<div class="footer-brand-row"><span class="footer-mark">R</span>' +
+              '<span class="brand-name" style="color:#fff;">Reserve<em style="color:var(--gold);">Hub</em></span></div>' +
+            '<p style="line-height:1.6;max-width:380px;">The premier reservation and venue concierge for fine dining, luxury event halls, private boardrooms, and curated culinary experiences.</p>' +
+            '<p class="footer-note">' + RH.icon('shield-check') + '<span>100% Instant Confirmation &amp; Verified Partner Venues</span></p>' +
+          '</div>' +
+          '<div class="footer-col"><h3>Explore</h3><ul>' +
+            '<li><button data-cat-nav="Restaurants">Fine Dining &amp; Restaurants</button></li>' +
+            '<li><button data-cat-nav="Event Venues">Weddings &amp; Event Halls</button></li>' +
+            '<li><button data-cat-nav="Meeting Rooms">Executive Boardrooms</button></li>' +
+            '<li><button data-cat-nav="Promotions">Special Deals &amp; Discounts</button></li>' +
+          '</ul></div>' +
+          '<div class="footer-col"><h3>Reservations</h3><ul>' +
+            '<li><button data-nav="U08">My Active Bookings</button></li>' +
+            '<li><button data-nav="U10">Member Login</button></li>' +
+            '<li><span style="color:#94A3B8;cursor:default;">Venue Partner Portal</span></li>' +
+          '</ul></div>' +
+          '<div class="footer-col"><h3>Concierge</h3><div class="footer-contact">' +
+            '<p>' + RH.icon('phone') + '+959 123 456 789</p>' +
+            '<p>' + RH.icon('mail') + 'concierge@reservehub.com</p>' +
+            '<p>' + RH.icon('map-pin') + 'Yangon, Myanmar</p>' +
+            '<p class="micro" style="color:#94A3B8;">Hours: 08:30 AM – 10:00 PM Daily</p>' +
+          '</div></div>' +
+        '</div>' +
+        '<div class="footer-bottom">' +
+          '<span>© 2026 ReserveHub Prototype · Offline clickable front-end demo — no real reservations are made.</span>' +
+          '<span>Terms of Service · Privacy Policy</span>' +
+        '</div>' +
+      '</div></div>';
+  };
+
+  /* ---------------- Favorites Modal (Saved Tables) ---------------- */
+  RH.openFavoritesModal = function () {
+    var html =
+      '<div class="modal-head">' +
+        '<div class="fav-modal-head">' +
+          '<span class="fav-head-ico">' + RH.icon('heart', 'icon-lg') + '</span>' +
+          '<div class="fav-head-text">' +
+            '<h2 class="fav-title">Saved Tables</h2>' +
+            '<p class="fav-subtitle" id="fav-count-label"></p>' +
+          '</div>' +
+        '</div>' +
+        '<button class="modal-close" data-modal-close aria-label="Close favorites">' + RH.icon('x', 'icon-lg') + '</button>' +
+      '</div>' +
+      '<div class="modal-body" id="fav-list"></div>';
+    RH.openModal(html, { wide: false });
+    RH.renderFavList();
+  };
+
+  RH.closeFavoritesModal = function () {
+    RH.closeActiveModal();
+  };
+
+  RH.renderFavList = function () {
+    var list = document.getElementById('fav-list');
+    if (!list) return;
+    var countLabel = document.getElementById('fav-count-label');
+    var favs = RH.store.get('favorites') || [];
+    var venues = favs.map(function (id) { return RH.utils.findVenue(id); }).filter(Boolean);
+    if (countLabel) {
+      countLabel.textContent = venues.length === 1 ? '1 restaurant saved' : venues.length + ' restaurants saved';
+    }
+    if (venues.length === 0) {
+      list.innerHTML =
+        '<div class="fav-empty">' +
+          '<div class="fav-empty-ico">' + RH.icon('heart', 'icon-lg') + '</div>' +
+          '<h3 class="fav-empty-title">No saved tables yet</h3>' +
+          '<p class="fav-empty-text">Tap the heart on any restaurant to keep your favorite dining spots here for quick, concierge-style booking.</p>' +
+          '<button class="btn btn-primary" data-nav="U02">' + RH.icon('compass', 'icon-sm') + 'Explore Restaurants</button>' +
+        '</div>';
+      return;
+    }
+    list.innerHTML = venues.map(function (v) {
+      var cuisine = v.category || 'Restaurant';
+      return (
+        '<article class="fav-item">' +
+          '<div class="fav-item-media">' +
+            '<img src="' + v.image + '" alt="' + v.name + '" loading="lazy" data-img-fallback="' + v.name + '">' +
+            '<button class="fav-remove" data-fav="' + v.id + '" aria-label="Remove ' + v.name + ' from favorites" title="Remove from favorites">' + RH.icon('x', 'icon-sm') + '</button>' +
+          '</div>' +
+          '<div class="fav-item-body">' +
+            '<div class="fav-item-top">' +
+              '<h4 class="fav-item-name">' + v.name + '</h4>' +
+              '<span class="rating-pill">' + RH.icon('star') + v.rating + '</span>' +
+            '</div>' +
+            '<p class="fav-item-cuisine">' + cuisine + (v.tag ? ' · ' + v.tag : '') + '</p>' +
+            '<p class="fav-item-loc">' + RH.icon('map-pin', 'icon-sm') + v.location + '</p>' +
+            '<button class="btn btn-primary btn-sm fav-reserve" data-open-venue="' + v.id + '">' + RH.icon('calendar', 'icon-sm') + 'Reserve</button>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+  };
+
+  /* Keep the favorites list in sync when a favorite is toggled from anywhere */
+  RH._favModalRefresh = function () {
+    RH.renderFavList();
+  };
+})(window.RH = window.RH || {});
