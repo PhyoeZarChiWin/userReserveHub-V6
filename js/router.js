@@ -80,6 +80,7 @@
       document.title = 'ReserveHub — ' + def.title;
       RH.renderNavbar();
       RH.renderBottomTabs();
+      RH.renderFooter();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
 

@@ -86,6 +86,7 @@
     });
     RH.renderNavbar();
     RH.renderBottomTabs();
+    RH.renderFooter();
   };
 
   /* ---------------- global event delegation ---------------- */

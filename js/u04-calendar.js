@@ -141,25 +141,25 @@
 
         /* 1. Compact Venue Strip */
         '<div class="u04-concierge-header">' +
-          '<div style="display:flex;align-items:center;gap:12px;">' +
-            '<button class="back-btn" id="btn-back-u03" data-nav-back="U03" aria-label="Back to Shop Profile" title="Back to Shop Profile" style="width:34px;height:34px;">' +
+          '<div class="u04-header-left">' +
+            '<button class="back-btn" id="btn-back-u03" data-nav-back="U03" aria-label="Back to Shop Profile" title="Back to Shop Profile" style="width:34px;height:34px;flex-shrink:0;">' +
               RH.icon('arrow-left') +
             '</button>' +
             '<div class="u04-venue-thumb">' +
               '<img src="' + heroThumb + '" alt="' + venue.name + '">' +
             '</div>' +
-            '<div>' +
-              '<h1 style="font-size:16px;font-weight:800;color:var(--ink);margin:0 0 2px;">' +
+            '<div class="u04-header-info">' +
+              '<h1 class="u04-venue-title">' +
                 venue.name +
               '</h1>' +
-              '<p class="tiny t-muted" style="margin:0;display:flex;align-items:center;gap:4px;">' +
+              '<p class="tiny t-muted u04-venue-sub">' +
                 RH.icon('map-pin', 'icon-xs') + venue.location + ' · <span style="color:var(--success);font-weight:700;">● Live Availability</span>' +
               '</p>' +
             '</div>' +
           '</div>' +
-          '<div style="display:flex;align-items:center;gap:8px;">' +
+          '<div class="u04-header-right">' +
             '<span class="rating-pill">' + RH.icon('star', '', { filled: true }) + ' ' + venue.rating + '</span>' +
-            '<span class="badge" style="background:#F0FDF4;color:#15803D;border:1px solid #DCFCE7;font-weight:700;font-size:11px;">✓ Table Guarantee</span>' +
+            '<span class="badge u04-guarantee-badge" style="background:#F0FDF4;color:#15803D;border:1px solid #DCFCE7;font-weight:700;font-size:11px;">✓ Table Guarantee</span>' +
           '</div>' +
         '</div>' +
 
@@ -181,41 +181,41 @@
                 '</label>' +
                 '<div class="u04-quick-dates" id="u04-date-chips">' +
                   '<button type="button" class="u04-date-chip' + (sel.date === todayStr ? ' is-active' : '') + '" data-set-date="' + todayStr + '">' +
-                    RH.icon('sun', 'icon-xs') + ' Tonight (Aug 25) · Sunset 6:15 PM' +
+                    RH.icon('sun', 'icon-xs') + ' Tonight (Aug 25)' +
                   '</button>' +
                   '<button type="button" class="u04-date-chip' + (sel.date === tomorrowStr ? ' is-active' : '') + '" data-set-date="' + tomorrowStr + '">' +
                     'Tomorrow (Aug 26)' +
                   '</button>' +
                   '<button type="button" class="u04-date-chip' + (sel.date === fridayStr ? ' is-active' : '') + '" data-set-date="' + fridayStr + '">' +
-                    'This Friday (Aug 28)' +
+                    'Friday (Aug 28)' +
                   '</button>' +
                   '<button type="button" class="u04-date-chip' + (sel.date === saturdayStr ? ' is-active' : '') + '" data-set-date="' + saturdayStr + '">' +
-                    'This Saturday (Aug 29)' +
+                    'Saturday (Aug 29)' +
                   '</button>' +
                 '</div>' +
               '</div>' +
 
               /* Side-by-Side: Custom Calendar Date + Party Size & Seating Preference */
               '<div class="u04-date-guest-row">' +
-                '<div>' +
+                '<div class="u04-field-col">' +
                   '<label for="pk-date" class="tiny bold uppercase" style="color:var(--text-muted);display:flex;align-items:center;gap:6px;margin-bottom:8px;">' +
-                    RH.icon('calendar', 'icon-xs') + ' Custom Calendar Date' +
+                    RH.icon('calendar', 'icon-xs') + ' Custom Date' +
                   '</label>' +
-                  '<input type="date" id="pk-date" class="input" value="' + sel.date + '" min="' + todayStr + '" style="background:var(--bg-page);border-radius:var(--r-md);height:40px;box-sizing:border-box;border:1.5px solid var(--border-card);">' +
+                  '<input type="date" id="pk-date" class="input" value="' + sel.date + '" min="' + todayStr + '" style="background:var(--bg-page);border-radius:var(--r-md);height:40px;box-sizing:border-box;border:1.5px solid var(--border-card);width:100%;">' +
                 '</div>' +
-                '<div>' +
+                '<div class="u04-field-col">' +
                   '<label for="pk-guests" class="tiny bold uppercase" style="color:var(--text-muted);display:flex;align-items:center;gap:6px;margin-bottom:8px;">' +
-                    RH.icon('users', 'icon-xs') + ' Party Size &amp; Seating Preference' +
+                    RH.icon('users', 'icon-xs') + ' Party Size' +
                   '</label>' +
                   '<select id="pk-guests" class="u04-guest-select">' +
                     [
-                      { count: 1, label: '1 Guest (Table)' },
-                      { count: 2, label: '2 Guests (Table)' },
+                      { count: 1, label: '1 Guest (Solo Table)' },
+                      { count: 2, label: '2 Guests (Couples Table)' },
                       { count: 3, label: '3 Guests (Table)' },
-                      { count: 4, label: '4 Guests (Table)' },
-                      { count: 6, label: '6 Guests (Table)' },
-                      { count: 8, label: '8+ Guests (Table)' },
-                      { count: 10, label: '10+ Guests (Table)' }
+                      { count: 4, label: '4 Guests (Dining Salon)' },
+                      { count: 6, label: '6 Guests (VIP Gazebo)' },
+                      { count: 8, label: '8+ Guests (Pavilion)' },
+                      { count: 10, label: '10+ Guests (Chef Banquet)' }
                     ].map(function (opt) {
                       var isSelected = opt.count === sel.guests || (opt.count === 10 && sel.guests >= 10);
                       return '<option value="' + opt.count + '"' + (isSelected ? ' selected' : '') + '>' + opt.label + '</option>';

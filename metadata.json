@@ -1,8 +1,8 @@
 {
   "name": "ReserveHub",
-  "description": "Restaurant Discovery & Booking Prototype",
-  "permissions": [],
-  "capabilities": [
+  "description": "Discover & book premier dining, chef signature tasting menus, and luxury tables across Yangon.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
   ]
 }

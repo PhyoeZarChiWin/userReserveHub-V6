@@ -1,5 +1,5 @@
 /* ReserveHub — PWA Service Worker */
-const CACHE_NAME = 'reservehub-cache-v1';
+const CACHE_NAME = 'reservehub-cache-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

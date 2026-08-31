@@ -95,9 +95,9 @@
               '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:12px;border-top:1px solid var(--line-soft);">' +
                 '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
                   '<span class="rating-pill">' + RH.icon('star', '', { filled: true }) + ' ' + venue.rating + '</span>' +
-                  '<button type="button" class="btn btn-ghost btn-sm" id="u03-jump-reviews" style="padding:0;color:var(--burgundy);font-weight:700;font-size:var(--fs-tiny);">' +
+                  '<span id="u03-jump-reviews" style="color:var(--burgundy);font-weight:600;font-size:var(--fs-tiny);cursor:pointer;">' +
                     venue.reviewsCount + ' verified reviews' +
-                  '</button>' +
+                  '</span>' +
                   '<span style="color:var(--border-card);">•</span>' +
                   '<span class="vc-meta" style="color:var(--text-muted);font-size:var(--fs-tiny);">' +
                     RH.icon('map-pin', 'icon-xs') + ' ' + venue.location +
@@ -118,7 +118,7 @@
               /* Sub-Navigation Tabs */
               '<div class="u03-tabs-bar" role="tablist">' +
                 '<button class="u03-tab-btn' + (activeTab === 'experience' ? ' is-active' : '') + '" data-tab="experience" role="tab" aria-selected="' + (activeTab === 'experience') + '">' +
-                  RH.icon('sparkles', 'icon-sm') + ' Experience &amp; Packages' +
+                  RH.icon('sparkles', 'icon-sm') + ' <span class="u03-tab-label-desktop">Experience &amp; Packages</span><span class="u03-tab-label-mobile">Experience &amp; Atmosphere</span>' +
                 '</button>' +
                 '<button class="u03-tab-btn' + (activeTab === 'atmosphere' ? ' is-active' : '') + '" data-tab="atmosphere" role="tab" aria-selected="' + (activeTab === 'atmosphere') + '">' +
                   RH.icon('coffee', 'icon-sm') + ' Atmosphere &amp; Vibe' +
@@ -181,14 +181,6 @@
                               return '<div class="u03-pkg-inc-item">' + RH.icon('check', 'icon-xs') + '<span>' + inc + '</span></div>';
                             }).join('') +
                           '</div>' +
-                          '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;flex-wrap:wrap;gap:8px;">' +
-                            '<span class="tiny t-muted" style="display:flex;align-items:center;gap:4px;">' +
-                              RH.icon('shield', 'icon-xs') + ' Includes VIP host greeting &amp; custom setup' +
-                            '</span>' +
-                            '<button type="button" class="btn ' + (isSelected ? 'btn-primary' : 'btn-outline') + ' btn-sm u03-btn-select-pkg" data-pkg-id="' + pkg.id + '" style="font-weight:700;display:inline-flex;align-items:center;gap:6px;">' +
-                              'Reserve This Package ' + RH.icon('arrow-right', 'icon-xs') +
-                            '</button>' +
-                          '</div>' +
                         '</div>'
                       );
                     }).join('') +
@@ -200,78 +192,76 @@
               /* Tab Pane 2: Atmosphere & Highlights */
               '<div class="u03-pane' + (activeTab === 'atmosphere' ? ' is-active' : '') + '" id="pane-atmosphere">' +
 
-                /* Dining Atmosphere & Style */
-                '<div class="card pad stack" style="gap:14px;">' +
-                  '<h2 style="font-size:var(--fs-md);font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;margin:0;">' +
-                    RH.icon('sparkles', 'icon-sm') + ' Atmosphere &amp; Dining Specs' +
-                  '</h2>' +
-                  '<div class="u03-sensory-grid">' +
-                    '<div class="u03-sensory-cell">' +
-                      '<span class="u03-sensory-icon">' + RH.icon('utensils', 'icon-sm') + '</span>' +
-                      '<div>' +
-                        '<span class="micro t-muted uppercase bold" style="display:block;margin-bottom:2px;">Dining Style</span>' +
-                        '<strong style="font-size:var(--fs-small);color:var(--ink);">Fine Dining &amp; Sunset Lounge</strong>' +
-                        '<p class="tiny t-muted" style="margin-top:2px;">Contemporary European &amp; Asian fusion pairings</p>' +
-                      '</div>' +
-                    '</div>' +
-                    '<div class="u03-sensory-cell">' +
-                      '<span class="u03-sensory-icon">' + RH.icon('tag', 'icon-sm') + '</span>' +
-                      '<div>' +
-                        '<span class="micro t-muted uppercase bold" style="display:block;margin-bottom:2px;">Dress Code</span>' +
-                        '<strong style="font-size:var(--fs-small);color:var(--ink);">Smart Casual / Elegant</strong>' +
-                        '<p class="tiny t-muted" style="margin-top:2px;">Collared shirts recommended for evening dinner</p>' +
-                      '</div>' +
-                    '</div>' +
-                    '<div class="u03-sensory-cell">' +
-                      '<span class="u03-sensory-icon">' + RH.icon('sun', 'icon-sm') + '</span>' +
-                      '<div>' +
-                        '<span class="micro t-muted uppercase bold" style="display:block;margin-bottom:2px;">Seating Zones</span>' +
-                        '<strong style="font-size:var(--fs-small);color:var(--ink);">Terrace Deck, Gazebo &amp; VIP Rooms</strong>' +
-                        '<p class="tiny t-muted" style="margin-top:2px;">Waterfront lakefront tables prioritized for early bookings</p>' +
-                      '</div>' +
-                    '</div>' +
-                    '<div class="u03-sensory-cell">' +
-                      '<span class="u03-sensory-icon">' + RH.icon('credit-card', 'icon-sm') + '</span>' +
-                      '<div>' +
-                        '<span class="micro t-muted uppercase bold" style="display:block;margin-bottom:2px;">Payment Methods</span>' +
-                        '<strong style="font-size:var(--fs-small);color:var(--ink);">KBZPay, CBPay, Wave, Visa/Master</strong>' +
-                        '<p class="tiny t-muted" style="margin-top:2px;">Cashless digital split billing supported</p>' +
-                      '</div>' +
-                    '</div>' +
-                  '</div>' +
-                '</div>' +
-
-                /* Amenities & Guest Services */
-                '<div class="card pad stack" style="gap:14px;">' +
-                  '<div style="display:flex;align-items:center;justify-content:space-between;">' +
+                /* Atmosphere & Experience Summary Card */
+                '<div class="card pad stack" style="gap:16px;">' +
+                  '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">' +
                     '<div>' +
                       '<h2 style="font-size:var(--fs-md);font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;margin:0;">' +
-                        RH.icon('check-circle', 'icon-sm') + ' On-Site Amenities &amp; Guest Services' +
+                        RH.icon('sparkles', 'icon-sm') + ' Atmosphere &amp; Dining Summary' +
                       '</h2>' +
-                      '<p class="tiny t-muted" style="margin-top:2px;">Complimentary accommodations provided for all reserved guests</p>' +
+                      '<p class="tiny t-muted" style="margin-top:2px;">Ambience snapshot, dress etiquette, and included guest amenities</p>' +
                     '</div>' +
-                  '</div>' +
-                  '<div class="amenities-grid">' +
-                    '<div class="amenity">' + RH.icon('wifi') + '<span>High-speed Guest WiFi</span></div>' +
-                    '<div class="amenity">' + RH.icon('car') + '<span>Valet &amp; Secure Parking</span></div>' +
-                    '<div class="amenity">' + RH.icon('snowflake') + '<span>Climate-Controlled AC</span></div>' +
-                    '<div class="amenity">' + RH.icon('utensils') + '<span>Full Multi-Course Service</span></div>' +
-                    '<div class="amenity">' + RH.icon('shield') + '<span>24/7 Security &amp; Concierge</span></div>' +
-                    '<div class="amenity">' + RH.icon('wine') + '<span>Sommelier Curated Cellar</span></div>' +
+                    '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
+                      '<button type="button" class="btn btn-outline btn-sm" id="u03-btn-open-policies" style="font-weight:700;">' +
+                        RH.icon('info', 'icon-xs') + ' House Policies' +
+                      '</button>' +
+                      '<button type="button" class="btn btn-gold btn-sm" id="u03-btn-req-amenity" style="font-weight:700;display:inline-flex;align-items:center;gap:6px;">' +
+                        RH.icon('sparkles', 'icon-xs') + ' Special Arrangements' +
+                      '</button>' +
+                    '</div>' +
                   '</div>' +
 
-                  /* Quick Trigger for Policy Sheet */
-                  '<div style="margin-top:8px;padding:14px;background:var(--bg-page);border-radius:var(--r-md);border:1px solid var(--border-card);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">' +
-                    '<div style="display:flex;align-items:center;gap:10px;">' +
-                      '<span style="color:var(--burgundy);">' + RH.icon('info', 'icon-md') + '</span>' +
+                  /* 4-Item Atmosphere Grid */
+                  '<div class="u03-atmosphere-summary-grid">' +
+                    '<div class="u03-atmos-item">' +
+                      '<span class="u03-atmos-icon">' + RH.icon('coffee', 'icon-sm') + '</span>' +
                       '<div>' +
-                        '<strong style="font-size:var(--fs-small);color:var(--ink);">Reservation Policies &amp; Dietary Guidelines</strong>' +
-                        '<p class="tiny t-muted">Read table hold times, refund guarantee, and allergen handling</p>' +
+                        '<span class="micro t-muted uppercase bold">Atmosphere &amp; Vibe</span>' +
+                        '<strong class="u03-atmos-val">' + (venue.vibe || 'Scenic Waterfront · Romantic &amp; Serene') + '</strong>' +
+                        '<p class="micro t-muted" style="margin:2px 0 0;">Sunset views &amp; relaxed fine dining ambience</p>' +
                       '</div>' +
                     '</div>' +
-                    '<button type="button" class="btn btn-outline btn-sm" id="u03-btn-open-policies" style="font-weight:700;">' +
-                      'View House Policies ' + RH.icon('chevron-right', 'icon-xs') +
-                    '</button>' +
+                    '<div class="u03-atmos-item">' +
+                      '<span class="u03-atmos-icon">' + RH.icon('tag', 'icon-sm') + '</span>' +
+                      '<div>' +
+                        '<span class="micro t-muted uppercase bold">Dress Code</span>' +
+                        '<strong class="u03-atmos-val">Smart Casual / Elegant</strong>' +
+                        '<p class="micro t-muted" style="margin:2px 0 0;">Collared attire recommended for evening dinners</p>' +
+                      '</div>' +
+                    '</div>' +
+                    '<div class="u03-atmos-item">' +
+                      '<span class="u03-atmos-icon">' + RH.icon('sun', 'icon-sm') + '</span>' +
+                      '<div>' +
+                        '<span class="micro t-muted uppercase bold">Seating &amp; Views</span>' +
+                        '<strong class="u03-atmos-val">Terrace Deck, Gazebo &amp; VIP Rooms</strong>' +
+                        '<p class="micro t-muted" style="margin:2px 0 0;">Prime waterfront tables assigned by reservation order</p>' +
+                      '</div>' +
+                    '</div>' +
+                    '<div class="u03-atmos-item">' +
+                      '<span class="u03-atmos-icon">' + RH.icon('music', 'icon-sm') + '</span>' +
+                      '<div>' +
+                        '<span class="micro t-muted uppercase bold">Ambience &amp; Sound</span>' +
+                        '<strong class="u03-atmos-val">Low-Acoustic Lounge &amp; Gentle Breeze</strong>' +
+                        '<p class="micro t-muted" style="margin:2px 0 0;">Whisper-quiet climate AC in indoor dining halls</p>' +
+                      '</div>' +
+                    '</div>' +
+                  '</div>' +
+
+                  /* Curated Inclusions & Amenities Badges */
+                  '<div style="border-top:1px solid var(--line-soft);padding-top:14px;">' +
+                    '<span class="micro t-muted uppercase bold" style="display:block;margin-bottom:10px;letter-spacing:0.04em;">Guest Inclusions &amp; On-Site Services</span>' +
+                    '<div class="u03-amenity-tags-wrap">' +
+                      '<span class="u03-amenity-badge">' + RH.icon('wifi', 'icon-xs') + ' High-Speed Optical WiFi <em class="tag-comp">Complimentary</em></span>' +
+                      '<span class="u03-amenity-badge">' + RH.icon('car', 'icon-xs') + ' Valet &amp; Guarded Parking <em class="tag-comp">Complimentary</em></span>' +
+                      '<span class="u03-amenity-badge">' + RH.icon('snowflake', 'icon-xs') + ' Multi-Zone Climate AC <em class="tag-inc">Included</em></span>' +
+                      '<span class="u03-amenity-badge">' + RH.icon('wine', 'icon-xs') + ' In-House Sommelier Cellar <em class="tag-inc">Included</em></span>' +
+                      '<span class="u03-amenity-badge">' + RH.icon('accessibility', 'icon-xs') + ' Step-Free Wheelchair Access <em class="tag-inc">Included</em></span>' +
+                      '<span class="u03-amenity-badge">' + RH.icon('smile', 'icon-xs') + ' Child Dining High Chairs <em class="tag-req">On Request</em></span>' +
+                      '<span class="u03-amenity-badge">' + RH.icon('utensils', 'icon-xs') + ' Custom Allergen / Halal Prep <em class="tag-req">On Request</em></span>' +
+                      '<span class="u03-amenity-badge">' + RH.icon('sparkles', 'icon-xs') + ' Anniversary &amp; Birthday Card <em class="tag-req">On Request</em></span>' +
+                      '<span class="u03-amenity-badge">' + RH.icon('battery-charging', 'icon-xs') + ' 22kW Fast EV Charging <em class="tag-comp">Complimentary</em></span>' +
+                      '<span class="u03-amenity-badge">' + RH.icon('credit-card', 'icon-xs') + ' Cashless Split Digital Billing <em class="tag-inc">Included</em></span>' +
+                    '</div>' +
                   '</div>' +
 
                 '</div>' +
@@ -357,22 +347,6 @@
 
               '</div>' +
 
-            '</div>' +
-
-            /* Floating Bottom Action Bar */
-            '<div class="u03-floating-actionbar">' +
-              '<div class="u03-floating-actionbar-inner">' +
-                '<div>' +
-                  '<span class="micro t-muted uppercase bold" style="display:block;letter-spacing:0.04em;">Starting Experience</span>' +
-                  '<div style="display:flex;align-items:baseline;gap:4px;">' +
-                    '<strong style="color:var(--burgundy);font-size:18px;font-weight:900;">$' + startingPrice + '</strong>' +
-                    '<span class="tiny t-muted">/ guest · Instant Confirmation</span>' +
-                  '</div>' +
-                '</div>' +
-                '<button type="button" class="u03-header-cta" id="u03-btn-floating-reserve">' +
-                  RH.icon('calendar', 'icon-sm') + ' Check Availability &amp; Reserve ' + RH.icon('arrow-right', 'icon-sm') +
-                '</button>' +
-              '</div>' +
             '</div>' +
 
           '</div>'
@@ -634,6 +608,96 @@
 
         var sidePolicyBtn = root.querySelector('#u03-side-policies');
         if (sidePolicyBtn) sidePolicyBtn.addEventListener('click', openPolicySheet);
+
+        /* 10. Special Arrangements & Concierge Modal */
+        var reqAmenityBtn = root.querySelector('#u03-btn-req-amenity');
+        if (reqAmenityBtn) {
+          reqAmenityBtn.addEventListener('click', function () {
+            var modalWrap = document.createElement('div');
+            modalWrap.className = 'modal-overlay anim-fade';
+            modalWrap.id = 'u03-amenities-req-modal';
+            modalWrap.innerHTML =
+              '<div class="modal-card wide">' +
+                '<span class="modal-drag-pill"></span>' +
+                '<div class="modal-head">' +
+                  '<h3 class="h3" style="display:flex;align-items:center;gap:8px;margin:0;">' +
+                    RH.icon('sparkles', 'icon-sm') + ' Special Concierge Arrangements' +
+                  '</h3>' +
+                  '<button type="button" class="modal-close" id="u03-close-amenity-modal" aria-label="Close modal">' +
+                    RH.icon('x', 'icon-sm') +
+                  '</button>' +
+                '</div>' +
+                '<div class="modal-body stack" style="gap:16px;">' +
+                  '<p class="tiny t-muted" style="line-height:1.5;margin:0;">Select any custom hospitality requests you would like our head host and executive kitchen team to prepare ahead of your arrival:</p>' +
+                  '<div class="stack" style="gap:10px;">' +
+                    '<label class="checkbox-row" style="cursor:pointer;">' +
+                      '<input type="checkbox" id="req-cake" checked />' +
+                      '<div>' +
+                        '<strong style="font-size:var(--fs-small);color:var(--ink);display:block;">Anniversary / Birthday Dessert Card &amp; Candles</strong>' +
+                        '<p class="tiny t-muted" style="margin:2px 0 0;">Complimentary signature pastry presentation with customized gold lettering.</p>' +
+                      '</div>' +
+                    '</label>' +
+                    '<label class="checkbox-row" style="cursor:pointer;">' +
+                      '<input type="checkbox" id="req-allergy" />' +
+                      '<div>' +
+                        '<strong style="font-size:var(--fs-small);color:var(--ink);display:block;">Strict Allergen &amp; Dietary Segregation</strong>' +
+                        '<p class="tiny t-muted" style="margin:2px 0 0;">Inform kitchen in advance for nut-free, shellfish-free, gluten-free or Halal preparations.</p>' +
+                      '</div>' +
+                    '</label>' +
+                    '<label class="checkbox-row" style="cursor:pointer;">' +
+                      '<input type="checkbox" id="req-booth" />' +
+                      '<div>' +
+                        '<strong style="font-size:var(--fs-small);color:var(--ink);display:block;">Quiet Window or Romantic Terrace Priority</strong>' +
+                        '<p class="tiny t-muted" style="margin:2px 0 0;">Request prime corner booth or scenic waterfront table location.</p>' +
+                      '</div>' +
+                    '</label>' +
+                    '<label class="checkbox-row" style="cursor:pointer;">' +
+                      '<input type="checkbox" id="req-sommelier" />' +
+                      '<div>' +
+                        '<strong style="font-size:var(--fs-small);color:var(--ink);display:block;">Pre-Selected Sommelier Cellar Flight</strong>' +
+                        '<p class="tiny t-muted" style="margin:2px 0 0;">Have curated vintage wine or rare sake decanted and aerated prior to seating.</p>' +
+                      '</div>' +
+                    '</label>' +
+                  '</div>' +
+                  '<div style="background:var(--cream-soft);border:1px solid var(--gold-border);border-radius:var(--r-md);padding:12px;display:flex;align-items:center;gap:10px;">' +
+                    '<span style="color:var(--burgundy);">' + RH.icon('check-circle', 'icon-sm') + '</span>' +
+                    '<span class="tiny" style="color:var(--ink);">Accommodations will be automatically attached to your booking file.</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="modal-foot" style="justify-content:flex-end;gap:8px;">' +
+                  '<button type="button" class="btn btn-outline" id="u03-cancel-amenity-btn">Cancel</button>' +
+                  '<button type="button" class="btn btn-gold" id="u03-save-amenity-btn">Save &amp; Continue Booking</button>' +
+                '</div>' +
+              '</div>';
+
+            document.body.appendChild(modalWrap);
+
+            function closeAmenityModal() {
+              if (modalWrap && modalWrap.parentNode) {
+                modalWrap.parentNode.removeChild(modalWrap);
+              }
+            }
+
+            var closeBtn = modalWrap.querySelector('#u03-close-amenity-modal');
+            if (closeBtn) closeBtn.addEventListener('click', closeAmenityModal);
+
+            var cancelBtn = modalWrap.querySelector('#u03-cancel-amenity-btn');
+            if (cancelBtn) cancelBtn.addEventListener('click', closeAmenityModal);
+
+            var saveBtn = modalWrap.querySelector('#u03-save-amenity-btn');
+            if (saveBtn) {
+              saveBtn.addEventListener('click', function () {
+                closeAmenityModal();
+                RH.toast('Special accommodations noted for your booking!');
+                RH.router.navigate('U04', { venueId: venue.id });
+              });
+            }
+
+            modalWrap.addEventListener('click', function (e) {
+              if (e.target === modalWrap) closeAmenityModal();
+            });
+          });
+        }
       }
 
       root.innerHTML = getHtml();

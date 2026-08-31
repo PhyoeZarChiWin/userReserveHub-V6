@@ -51,14 +51,14 @@
             /* Step 1 — details */
             '<section class="step-panel stack" style="gap:14px;">' +
               '<h2><span class="step-num">1</span>Your Details</h2>' +
-              '<div class="filter-grid" style="gap:14px;">' +
+              '<div class="u05-details-row">' +
                 '<div class="field"><label>' + RH.icon('user', 'icon-sm') + ' Full Name</label>' +
-                  '<input id="bk-name" class="input" type="text" value="' + form.name.replace(/"/g, '&quot;') + '" required></div>' +
+                  '<input id="bk-name" class="input" type="text" value="' + form.name.replace(/"/g, '&quot;') + '" placeholder="e.g. John Doe" required></div>' +
                 '<div class="field"><label>' + RH.icon('phone', 'icon-sm') + ' Phone Number</label>' +
-                  '<input id="bk-phone" class="input" type="tel" value="' + form.phone.replace(/"/g, '&quot;') + '" required></div>' +
+                  '<input id="bk-phone" class="input" type="tel" value="' + form.phone.replace(/"/g, '&quot;') + '" placeholder="e.g. +95 9 123 456 789" required></div>' +
+                '<div class="field"><label>' + RH.icon('mail', 'icon-sm') + ' Email Address</label>' +
+                  '<input id="bk-email" class="input" type="email" value="' + form.email.replace(/"/g, '&quot;') + '" placeholder="e.g. name@example.com" required></div>' +
               '</div>' +
-              '<div class="field"><label>' + RH.icon('mail', 'icon-sm') + ' Email Address</label>' +
-                '<input id="bk-email" class="input" type="email" value="' + form.email.replace(/"/g, '&quot;') + '" required></div>' +
             '</section>' +
 
             /* Step 2 — special requests */

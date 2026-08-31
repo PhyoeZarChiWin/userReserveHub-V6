@@ -70,7 +70,7 @@
       '</div>';
 
     var isLoggedIn = st.get('isLoggedIn');
-    var savedCount = (st.get('favorites') && st.get('favorites').length) || 2;
+    var savedCount = (st.get('favorites') && st.get('favorites').length) || 0;
 
     var el = document.getElementById('navbar');
     el.innerHTML =
@@ -91,9 +91,6 @@
               RH.icon('calendar', 'icon') + '<span>My Bookings</span>' +
               '<span class="nav-count">' + (bookingsCount > 0 ? bookingsCount : '2') + '</span>' +
             '</button>' +
-            '<button class="icon-btn header-heart-btn" data-open-favorites title="Saved Tables" aria-label="Saved Tables">' +
-              RH.icon('heart', 'icon-lg') + '<span class="nav-count">' + savedCount + '</span>' +
-            '</button>' +
             '<button class="profile-chip' + (view === 'U08' || view === 'U10' ? ' is-active' : '') + '" data-nav="U08">' +
               '<span class="avatar-circle">P</span><span>Phyo Win</span>' +
             '</button>'
@@ -104,9 +101,6 @@
         '<div class="mobile-actions">' +
           '<button class="icon-btn" data-nav="U02" aria-label="Search">' + RH.icon('search', 'icon-lg') + '</button>' +
           (isLoggedIn ?
-            '<button class="icon-btn header-heart-btn" data-open-favorites aria-label="Saved Tables">' +
-              RH.icon('heart', 'icon-lg') + '<span class="nav-count">' + savedCount + '</span>' +
-            '</button>' +
             '<button class="avatar-circle" data-nav="U08" style="width:32px;height:32px;cursor:pointer;">P</button>'
             :
             '<button class="btn btn-gold btn-sm" data-nav="U10" aria-label="Sign In">' + RH.icon('log-in', 'icon-sm') + '</button>'
@@ -128,6 +122,8 @@
   /* ---------------- Bottom tab bar ---------------- */
   RH.renderBottomTabs = function () {
     var view = RH.store.get('view');
+    var isLoggedIn = RH.store.get('isLoggedIn');
+    var savedCount = (RH.store.get('favorites') && RH.store.get('favorites').length) || 0;
     var bookingsCount = RH.store.get('bookings').filter(function (b) {
       return b.status === 'Confirmed' || b.status === 'Pending';
     }).length;
@@ -147,13 +143,23 @@
       '<div class="tabs-inner">' +
         tab('U01', 'Home', 'home', 0) +
         tab('U02', 'Explore', 'compass', 0, view === 'U03' || view === 'U04' || view === 'U05' || view === 'U06' || view === 'U07') +
+        (isLoggedIn ?
+          '<button class="tab" data-open-favorites aria-label="Saved Tables">' +
+            '<span class="tab-badge-wrap">' + RH.icon('heart', '', { filled: savedCount > 0 }) +
+            (savedCount > 0 ? '<span class="tab-badge">' + savedCount + '</span>' : '') + '</span>' +
+            '<span>Favorites</span>' +
+          '</button>' : ''
+        ) +
         tab('U08', 'My Page', 'user', bookingsCount > 0 ? bookingsCount : null, view === 'U08' || view === 'U09' || view === 'U10') +
       '</div>';
   };
 
   /* ---------------- Footer ---------------- */
   RH.renderFooter = function () {
+    var isLoggedIn = RH.store.get('isLoggedIn');
+    var savedCount = (RH.store.get('favorites') && RH.store.get('favorites').length) || 0;
     var el = document.getElementById('footer');
+    if (!el) return;
     el.innerHTML =
       '<div class="site-footer"><div class="container">' +
         '<div class="footer-grid">' +
@@ -162,6 +168,14 @@
               '<span class="brand-name" style="color:#fff;">Reserve<em style="color:var(--gold);">Hub</em></span></div>' +
             '<p style="line-height:1.6;max-width:380px;">The premier reservation and venue concierge for fine dining, luxury event halls, private boardrooms, and curated culinary experiences.</p>' +
             '<p class="footer-note">' + RH.icon('shield-check') + '<span>100% Instant Confirmation &amp; Verified Partner Venues</span></p>' +
+            (isLoggedIn ?
+              '<div style="margin-top:16px;">' +
+                '<button type="button" class="btn btn-outline btn-sm" data-open-favorites style="color:#FAF7F2;border-color:rgba(255,255,255,0.25);font-size:13px;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:var(--r-md);">' +
+                  '<span style="color:#F43F5E;display:inline-flex;">' + RH.icon('heart', 'icon-sm', { filled: true }) + '</span>' +
+                  '<span>Saved Tables &amp; Favorites (' + savedCount + ')</span>' +
+                '</button>' +
+              '</div>' : ''
+            ) +
           '</div>' +
           '<div class="footer-col"><h3>Explore</h3><ul>' +
             '<li><button data-cat-nav="Restaurants">Fine Dining &amp; Restaurants</button></li>' +
@@ -171,7 +185,14 @@
           '</ul></div>' +
           '<div class="footer-col"><h3>Reservations</h3><ul>' +
             '<li><button data-nav="U08">My Active Bookings</button></li>' +
-            '<li><button data-nav="U10">Member Login</button></li>' +
+            (isLoggedIn ?
+              '<li><button data-open-favorites style="display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:rgba(250,247,242,0.75);font:inherit;cursor:pointer;padding:0;">' +
+                '<span style="color:#F43F5E;">' + RH.icon('heart', 'icon-xs', { filled: true }) + '</span>' +
+                '<span>Favorite Venues (' + savedCount + ')</span>' +
+              '</button></li>'
+              :
+              '<li><button data-nav="U10">Member Login</button></li>'
+            ) +
             '<li><span style="color:#94A3B8;cursor:default;">Venue Partner Portal</span></li>' +
           '</ul></div>' +
           '<div class="footer-col"><h3>Concierge</h3><div class="footer-contact">' +
