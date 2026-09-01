@@ -149,11 +149,13 @@
           '<span class="brand-name">Reserve<em>Hub</em></span>' +
         '</button>' +
         '<nav class="nav-links">' +
-          link('Explore', 'U02', 'compass', 0) +
-          '<button class="nav-link" data-notifications title="Notifications">' +
-            RH.icon('bell', 'icon') + '<span>Notifications</span>' +
-            (unreadNotifications > 0 ? '<span class="nav-count" style="background:#EF4444;color:#fff;">' + unreadNotifications + '</span>' : '') +
-          '</button>' +
+          (isLoggedIn ?
+            '<button class="nav-link" data-notifications title="Notifications">' +
+              RH.icon('bell', 'icon') + '<span>Notifications</span>' +
+              (unreadNotifications > 0 ? '<span class="nav-count" style="background:#EF4444;color:#fff;">' + unreadNotifications + '</span>' : '') +
+            '</button>'
+            : ''
+          ) +
           RH.getLangPickerHtml('desktop') +
           (isLoggedIn ?
             '<button class="nav-link" data-open-bookings-modal title="Concierge Table Manager">' +
@@ -169,10 +171,13 @@
         '</nav>' +
         '<div class="mobile-actions">' +
           RH.getLangPickerHtml('mobile') +
-          '<button class="icon-btn" data-notifications aria-label="Notifications" title="Notifications">' +
-            RH.icon('bell', 'icon-lg') +
-            (unreadNotifications > 0 ? '<span class="nav-count" style="background:#EF4444;color:#fff;">' + unreadNotifications + '</span>' : '') +
-          '</button>' +
+          (isLoggedIn ?
+            '<button class="icon-btn" data-notifications aria-label="Notifications" title="Notifications">' +
+              RH.icon('bell', 'icon-lg') +
+              (unreadNotifications > 0 ? '<span class="nav-count" style="background:#EF4444;color:#fff;">' + unreadNotifications + '</span>' : '') +
+            '</button>'
+            : ''
+          ) +
           (isLoggedIn ?
             '<button class="avatar-circle" data-nav="U08" style="width:32px;height:32px;cursor:pointer;">' + userInitial + '</button>'
             :

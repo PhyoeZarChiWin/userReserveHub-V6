@@ -670,16 +670,256 @@ input[type="date"].input {
   box-shadow: 0 1px 3px rgba(122,31,43,0.3);
 }
 
-.concierge-card {
+/* ---------- Compact Responsive Booking Cards (Target Structure) ---------- */
+.compact-booking-card {
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
-  border-radius: 16px;
-  padding: 14px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-  margin-bottom: 14px;
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  margin-bottom: 10px;
   transition: border-color var(--t-fast), box-shadow var(--t-fast);
   box-sizing: border-box;
   width: 100%;
+}
+.compact-booking-card:hover {
+  border-color: #CBD5E1;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.compact-booking-card.is-expanded {
+  border-color: #CBD5E1;
+  background: #FFFFFF;
+}
+
+.cbc-header-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.cbc-venue-name {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.cbc-venue-name:hover {
+  color: #7A1F2B;
+}
+
+.cbc-status-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.cbc-status-badge.st-confirmed {
+  background: #F0FDF4;
+  color: #15803D;
+  border: 1px solid #BBF7D0;
+}
+.cbc-status-badge.st-completed {
+  background: #F8FAFC;
+  color: #475569;
+  border: 1px solid #E2E8F0;
+}
+.cbc-status-badge.st-cancelled {
+  background: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid #FECACA;
+}
+
+.cbc-meta-row {
+  display: flex;
+  align-items: center;
+  font-size: 12.5px;
+  color: #334155;
+  margin-bottom: 4px;
+}
+
+.cbc-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.cbc-deposit-row {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: #0F766E;
+  margin-bottom: 10px;
+}
+
+.cbc-deposit-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+}
+
+.cbc-emoji {
+  font-size: 12px;
+  display: inline-block;
+  line-height: 1;
+}
+
+/* Action Strip */
+.cbc-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.cbc-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cbc-pass-btn {
+  background: #FFF1F2;
+  border: 1px solid #FECDD3;
+  color: #9F1239;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+.cbc-pass-btn:hover {
+  background: #FFE4E6;
+  border-color: #FDA4AF;
+}
+
+.cbc-manage-toggle {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  color: #334155;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+.cbc-manage-toggle:hover {
+  background: #F1F5F9;
+  border-color: #CBD5E1;
+  color: #0F172A;
+}
+.cbc-manage-toggle .toggle-icon {
+  transition: transform var(--t-fast);
+}
+.compact-booking-card.is-expanded .cbc-manage-toggle .toggle-icon {
+  transform: rotate(180deg);
+}
+
+/* Status Footnote */
+.cbc-status-footnote {
+  margin-top: 7px;
+  font-size: 11px;
+  color: #64748B;
+}
+.cbc-status-label strong {
+  color: #1E293B;
+  font-weight: 700;
+}
+
+/* Progressive Disclosure Drawer */
+.cbc-expandable-drawer {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #E2E8F0;
+  display: none;
+}
+.compact-booking-card.is-expanded .cbc-expandable-drawer {
+  display: block;
+  animation: cbcSlideDown 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes cbcSlideDown {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cbc-drawer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  background: #F8FAFC;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  color: #334155;
+  margin-bottom: 10px;
+}
+.cbc-drawer-grid div strong {
+  color: #64748B;
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 2px;
+}
+
+.cbc-drawer-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.cbc-menu-btn {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+.cbc-menu-btn:hover {
+  background: #F1F5F9;
+  border-color: #94A3B8;
+  color: #0F172A;
+}
+.cbc-menu-btn-danger {
+  color: #DC2626;
+  border-color: #FECACA;
+  background: #FEF2F2;
+  margin-left: auto;
+}
+.cbc-menu-btn-danger:hover {
+  background: #FEE2E2;
+  border-color: #F87171;
+  color: #B91C1C;
 }
 .concierge-card:hover {
   border-color: rgba(122,31,43,0.25);

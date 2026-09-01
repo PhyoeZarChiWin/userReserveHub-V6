@@ -260,92 +260,70 @@
 
       var cardsHtml = list.map(function (b) {
         var cd = RH.getCountdownLabel(b.date, b.status);
-        var venue = RH.utils.findVenue(b.venueId);
         var tableTag = b.tableNumber ? ('Table ' + b.tableNumber + (b.seatingArea ? ' (' + b.seatingArea + ')' : '')) : (b.seatingArea ? b.seatingArea : 'Table #14 (Lakefront Deck)');
 
-        var trackerHtml = '';
-        if (b.status !== 'Cancelled') {
-          var isDone = b.status === 'Confirmed' || b.status === 'Completed';
-          trackerHtml =
-            '<div class="concierge-tracker">' +
-              '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:11px;">' +
-                '<span style="color:#7A1F2B;font-weight:700;display:inline-flex;align-items:center;gap:4px;">' + RH.icon('sparkles', 'icon-sm') + 'Seating Tracker:</span>' +
-                '<span style="color:#64748B;font-size:11px;">' + (b.status === 'Completed' ? 'Experience Concluded' : 'Guaranteed VIP Placement') + '</span>' +
-              '</div>' +
-              '<div class="concierge-tracker-grid">' +
-                '<span class="concierge-tracker-pill" style="background:#0F766E;color:#FFFFFF;">✓ Booked</span>' +
-                '<span class="concierge-tracker-pill" style="background:' + (isDone ? '#0F766E' : '#E2E8F0') + ';color:' + (isDone ? '#FFFFFF' : '#475569') + ';">' + (isDone ? '✓ ' : '2. ') + 'Table Assigned</span>' +
-                '<span class="concierge-tracker-pill" style="background:' + (isDone ? '#0F766E' : '#E2E8F0') + ';color:' + (isDone ? '#FFFFFF' : '#475569') + ';">' + (isDone ? '✓ ' : '3. ') + 'Kitchen Notified</span>' +
-                '<span class="concierge-tracker-pill" style="background:' + (b.status === 'Completed' ? '#1E293B' : '#7A1F2B') + ';color:#FFFFFF;">' + (b.status === 'Completed' ? 'Finished' : 'Ready to Dine') + '</span>' +
-              '</div>' +
-            '</div>';
-        }
-
-        var toolsRow =
-          '<div class="concierge-tools-row">' +
-            '<div class="concierge-tools-left">' +
-              (b.status === 'Confirmed' ? '<button type="button" class="concierge-tool-btn" data-mb-reschedule="' + b.id + '">' + RH.icon('pencil', 'icon-sm') + 'Reschedule</button>' : '') +
-              '<button type="button" class="concierge-tool-btn" data-mb-split="' + b.id + '">' + RH.icon('share-2', 'icon-sm') + 'Split Bill</button>' +
-              '<button type="button" class="concierge-tool-btn" data-mb-contact="' + b.id + '">' + RH.icon('phone', 'icon-sm') + 'Host &amp; Map</button>' +
-              (b.status === 'Confirmed' ? '<button type="button" class="concierge-tool-btn" data-mb-ics="' + b.id + '">' + RH.icon('calendar', 'icon-sm') + '.ICS</button>' : '') +
-            '</div>' +
-            '<div>' +
-              (b.status === 'Confirmed' || b.status === 'Pending'
-                ? '<button type="button" class="btn btn-danger-outline btn-sm" data-mb-cancel="' + b.id + '" style="font-size:11.5px;padding:5px 12px;border-radius:8px;">Cancel</button>'
-                : '<button type="button" class="btn btn-primary btn-sm" data-mb-rebook="' + b.id + '" style="background:#7A1F2B;font-size:11.5px;padding:5px 12px;border-radius:8px;">Rebook Table</button>') +
-            '</div>' +
-          '</div>';
+        var isDone = b.status === 'Confirmed' || b.status === 'Completed';
+        var isCompleted = b.status === 'Completed';
+        var statusNote = isCompleted ? 'Experience Concluded' : (isDone ? 'Ready to Dine' : 'Booking Received');
 
         return (
-          '<article class="concierge-card">' +
-            /* Status header bar */
-            '<div class="concierge-card-head">' +
-              '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
-                '<span style="background:#FEF3C7;color:#92400E;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;">Ref: ' + b.refNumber + '</span>' +
-                '<span style="background:#059669;color:#FFFFFF;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;">' + (cd.text === 'Past' ? 'Concluded' : (cd.text || 'Today!')) + '</span>' +
-              '</div>' +
-              '<span class="status-pill st-' + b.status.toLowerCase() + '" style="font-size:12px;font-weight:700;">' + b.status + '</span>' +
+          '<article class="compact-booking-card" id="card-' + b.id + '">' +
+            /* Top Line: Restaurant Name & Status */
+            '<div class="cbc-header-line">' +
+              '<h4 class="cbc-venue-name" data-mb-venue="' + b.venueId + '" title="' + b.venueName + '">' + b.venueName + '</h4>' +
+              '<span class="cbc-status-badge st-' + b.status.toLowerCase() + '">' +
+                (b.status === 'Confirmed' ? '✅ Confirmed' : (b.status === 'Completed' ? '✓ Completed' : b.status)) +
+              '</span>' +
             '</div>' +
 
-            /* Main middle row */
-            '<div class="concierge-main-row">' +
-              '<div class="concierge-venue-info">' +
-                '<img src="' + b.venueImage + '" alt="' + b.venueName + '" class="concierge-thumb" data-mb-venue="' + b.venueId + '">' +
-                '<div style="min-width:0;flex:1;">' +
-                  '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">' +
-                    '<span style="background:#EFF6FF;color:#1D4ED8;border:1px solid #DBEAFE;font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px;">' + (b.occasion || 'Anniversary Dinner') + '</span>' +
-                    '<span style="background:#FFF1F2;color:#BE123C;border:1px solid #FFE4E6;font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px;">' + tableTag + '</span>' +
-                  '</div>' +
-                  '<h4 style="font-size:15.5px;font-weight:800;color:#0F172A;margin:2px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;" data-mb-venue="' + b.venueId + '">' + b.venueName + '</h4>' +
-                  '<div style="font-size:11.5px;color:#334155;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-                    '<span style="display:inline-flex;align-items:center;gap:3px;font-weight:600;">' + RH.icon('calendar', 'icon-sm') + b.date + '</span>' +
-                    '<span style="display:inline-flex;align-items:center;gap:3px;font-weight:600;">' + RH.icon('clock', 'icon-sm') + b.time + '</span>' +
-                  '</div>' +
-                  '<p style="font-size:11.5px;color:#475569;margin:2px 0 0;display:inline-flex;align-items:center;gap:3px;">' + RH.icon('users', 'icon-sm') + b.guests + ' Guests</p>' +
-                  '<p style="font-size:11px;color:#94A3B8;margin:2px 0 0;display:inline-flex;align-items:center;gap:3px;" class="truncate">' + RH.icon('map-pin', 'icon-sm') + b.location + '</p>' +
-                '</div>' +
-              '</div>' +
+            /* Row 2: Date • Time • Guests */
+            '<div class="cbc-meta-row">' +
+              '<span class="cbc-meta-item"><span class="cbc-emoji">📅</span> ' + b.date + ' • ' + b.time + ' • ' + b.guests + ' Guests</span>' +
+            '</div>' +
 
-              /* Right/bottom price & pass box */
-              '<div class="concierge-finance-box">' +
-                '<div>' +
-                  '<span style="font-size:9.5px;font-weight:800;color:#64748B;letter-spacing:0.04em;text-transform:uppercase;display:block;">TOTAL PAID / DEPOSIT</span>' +
-                  '<div style="display:flex;align-items:baseline;gap:6px;">' +
-                    '<span style="font-size:19px;font-weight:900;color:#7A1F2B;display:block;margin:1px 0;">$' + b.totalPaid + '</span>' +
-                    '<span style="font-size:10.5px;font-weight:700;color:#047857;">✓ Paid Online</span>' +
-                  '</div>' +
-                '</div>' +
-                '<button type="button" class="btn btn-sm" data-mb-pass="' + b.id + '" style="background:#FFFFFF;border:1px solid #CBD5E1;color:#7A1F2B;font-size:11px;font-weight:700;padding:5px 10px;border-radius:8px;display:inline-flex;align-items:center;gap:4px;">' +
+            /* Row 3: Deposit Amount */
+            '<div class="cbc-deposit-row">' +
+              '<span class="cbc-deposit-text"><span class="cbc-emoji">💳</span> Deposit Paid $' + b.totalPaid + '</span>' +
+            '</div>' +
+
+            /* Row 4: Action Buttons [Dining Pass] [Manage] */
+            '<div class="cbc-actions-row">' +
+              '<div class="cbc-btn-group">' +
+                '<button type="button" class="cbc-pass-btn" data-mb-pass="' + b.id + '">' +
                   RH.icon('qr-code', 'icon-sm') + 'Dining Pass' +
                 '</button>' +
+                '<button type="button" class="cbc-manage-toggle" data-mb-toggle-expand="' + b.id + '" aria-expanded="false">' +
+                  'Manage ' + RH.icon('chevron-down', 'icon-sm toggle-icon') +
+                '</button>' +
               '</div>' +
+              (b.status === 'Completed' || b.status === 'Cancelled'
+                ? '<button type="button" class="btn btn-sm" data-mb-rebook="' + b.id + '" style="background:#7A1F2B;color:#FFF;font-size:11px;font-weight:700;padding:4px 10px;border-radius:8px;">Rebook</button>'
+                : '') +
             '</div>' +
 
-            /* Tracker */
-            trackerHtml +
+            /* Row 5: Status tracker footnote */
+            '<div class="cbc-status-footnote">' +
+              '<span class="cbc-status-label">Status: <strong>' + statusNote + '</strong></span>' +
+            '</div>' +
 
-            /* Tool Actions Row */
-            toolsRow +
+            /* Progressive Disclosure Expandable Drawer */
+            '<div class="cbc-expandable-drawer" id="cbc-drawer-' + b.id + '">' +
+              '<div class="cbc-drawer-grid">' +
+                '<div><strong>Reference</strong>#' + b.refNumber + '</div>' +
+                '<div><strong>Package / Occasion</strong>' + (b.occasion || 'Chef Tasting') + '</div>' +
+                '<div><strong>Table Assigned</strong>' + tableTag + '</div>' +
+                '<div><strong>Location</strong>' + b.location + '</div>' +
+              '</div>' +
+              '<div class="cbc-drawer-actions">' +
+                (b.status === 'Confirmed' ? '<button type="button" class="cbc-menu-btn" data-mb-reschedule="' + b.id + '">' + RH.icon('pencil', 'icon-sm') + 'Reschedule</button>' : '') +
+                '<button type="button" class="cbc-menu-btn" data-mb-split="' + b.id + '">' + RH.icon('share-2', 'icon-sm') + 'Split Bill</button>' +
+                '<button type="button" class="cbc-menu-btn" data-mb-contact="' + b.id + '">' + RH.icon('phone', 'icon-sm') + 'Host &amp; Map</button>' +
+                (b.status === 'Confirmed' ? '<button type="button" class="cbc-menu-btn" data-mb-ics="' + b.id + '">' + RH.icon('calendar', 'icon-sm') + '.ICS Calendar</button>' : '') +
+                (b.status === 'Confirmed' || b.status === 'Pending'
+                  ? '<button type="button" class="cbc-menu-btn cbc-menu-btn-danger" data-mb-cancel="' + b.id + '">Cancel Booking</button>'
+                  : '') +
+              '</div>' +
+            '</div>' +
           '</article>'
         );
       }).join('');
@@ -374,6 +352,17 @@
       if (!body) return;
 
       body.addEventListener('click', function (e) {
+        var expandBtn = e.target.closest('[data-mb-toggle-expand]');
+        if (expandBtn) {
+          var targetCardId = expandBtn.getAttribute('data-mb-toggle-expand');
+          var cardEl = document.getElementById('card-' + targetCardId);
+          if (cardEl) {
+            var isExpanded = cardEl.classList.toggle('is-expanded');
+            expandBtn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+          }
+          return;
+        }
+
         var tabBtn = e.target.closest('[data-mb-tab]');
         if (tabBtn) {
           activeTab = tabBtn.getAttribute('data-mb-tab');
