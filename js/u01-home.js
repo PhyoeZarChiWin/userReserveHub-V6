@@ -41,13 +41,16 @@
       root.innerHTML =
       '<div class="page u01-page">' +
 
-        /* ===== HERO BILLBOARD ===== */
+        /* ===== HERO BILLBOARD (Luxury Hospitality & Fine Dining Aesthetic) ===== */
         '<section class="hero" id="u01-hero">' +
           '<div class="hero-inner">' +
 
             '<div class="hero-top-grid">' +
               '<div class="hero-intro">' +
-                '<div class="hero-eyebrow"><span class="hero-sparkle-ico">' + RH.icon('utensils', 'icon-sm') + '</span><span>Instant Table Reservations</span></div>' +
+                '<div class="hero-eyebrow">' +
+                  '<span class="hero-sparkle-ico">✦</span>' +
+                  '<span>Instant Table Reservations</span>' +
+                '</div>' +
                 '<h1 class="hero-title">Reserve the Best <span class="hero-highlight">Restaurants</span></h1>' +
                 '<p class="hero-desc">Discover top-rated dining spots, view real-time table availability, and secure your reservation instantly.</p>' +
                 '<div class="hero-perks">' +
@@ -57,23 +60,23 @@
                 '</div>' +
               '</div>' +
 
-              '<aside class="hero-hub" aria-label="Quick access hub">' +
+              '<aside class="hero-hub" aria-label="Quick curated discovery">' +
                 '<div class="hero-hub-grid">' +
                   '<button class="hero-hub-card card-hot-deals" data-hero-section="hot-deals">' +
                     '<span class="hero-hub-top"><span class="hero-hub-ico">🔥</span><span class="hero-hub-badge b-gold">38 Active</span></span>' +
-                    '<span class="hero-hub-body"><b>Hot Deals</b><small>Dining offers &amp; discounts</small></span>' +
+                    '<span class="hero-hub-body"><b>Special Privileges</b><small>Curated menus &amp; seasonal offers</small></span>' +
                   '</button>' +
                   '<button class="hero-hub-card is-featured card-most-reserved" data-hero-section="popular">' +
                     '<span class="hero-hub-top"><span class="hero-hub-ico">⭐</span><span class="hero-hub-badge b-green">Popular</span></span>' +
-                    '<span class="hero-hub-body"><b>Most Reserved</b><small>Tonight’s top booked tables</small></span>' +
+                    '<span class="hero-hub-body"><b>Most Reserved</b><small>Tonight’s prime tables</small></span>' +
                   '</button>' +
                   '<button class="hero-hub-card card-dining-events" data-hero-section="events">' +
-                    '<span class="hero-hub-top"><span class="hero-hub-ico">🎉</span><span class="hero-hub-badge b-purple">8 Events</span></span>' +
-                    '<span class="hero-hub-body"><b>Upcoming Events</b><small>Tastings &amp; curated nights</small></span>' +
+                    '<span class="hero-hub-top"><span class="hero-hub-ico">🥂</span><span class="hero-hub-badge b-purple">8 Events</span></span>' +
+                    '<span class="hero-hub-body"><b>Upcoming Events</b><small>Tastings &amp; chef tables</small></span>' +
                   '</button>' +
                   '<button class="hero-hub-card card-chef-picks" data-hero-section="chef-picks">' +
-                    '<span class="hero-hub-top"><span class="hero-hub-ico">👨‍🍳</span><span class="hero-hub-badge b-heritage">Heritage</span></span>' +
-                    '<span class="hero-hub-body"><b>Chef Picks</b><small>Hand-selected dining</small></span>' +
+                    '<span class="hero-hub-top"><span class="hero-hub-ico">👨‍🍳</span><span class="hero-hub-badge b-heritage">Signature</span></span>' +
+                    '<span class="hero-hub-body"><b>Chef Selections</b><small>Master culinary creations</small></span>' +
                   '</button>' +
                 '</div>' +
               '</aside>' +
@@ -81,81 +84,60 @@
 
             '<div class="hero-concierge">' +
               '<form class="hero-searchbar concierge-search" id="hero-search" aria-label="Find a table">' +
-              '<div class="hero-bar-field">' +
-                '<label for="hero-location"><span class="bar-field-ico">📍</span><span>LOCATION</span></label>' +
-                '<div class="hero-select-wrap">' +
-                  '<select id="hero-location" class="hero-bar-control">' +
-                    '<option value="Inya Lake & Bahan (Yangon)" selected>Inya Lake &amp; Bahan (Yangon)</option>' +
-                    '<option value="Yangon (Downtown & Waterfront)">Yangon (Downtown &amp; Waterfront)</option>' +
-                    '<option value="Mandalay (Palace & Heritage)">Mandalay (Palace &amp; Heritage)</option>' +
-                    '<option value="All Locations">All Locations (Myanmar)</option>' +
-                  '</select>' +
-                  '<span class="hero-select-chevron">⌵</span>' +
+                '<div class="hero-bar-field">' +
+                  '<label for="hero-location"><span class="bar-field-ico">📍</span><span>LOCATION</span></label>' +
+                  '<div class="hero-select-wrap">' +
+                    '<select id="hero-location" class="hero-bar-control">' +
+                      '<option value="Inya Lake & Bahan (Yangon)" selected>Inya Lake &amp; Bahan (Yangon)</option>' +
+                      '<option value="Yangon (Downtown & Waterfront)">Yangon (Downtown &amp; Waterfront)</option>' +
+                      '<option value="Mandalay (Palace & Heritage)">Mandalay (Palace &amp; Heritage)</option>' +
+                      '<option value="All Locations">All Locations (Myanmar)</option>' +
+                    '</select>' +
+                    '<span class="hero-select-chevron">⌵</span>' +
+                  '</div>' +
                 '</div>' +
-              '</div>' +
-              '<div class="hero-bar-field">' +
-                '<label for="hero-cuisine"><span class="bar-field-ico">🍴</span><span>CUISINE &amp; STYLE</span></label>' +
-                '<div class="hero-select-wrap">' +
-                  '<select id="hero-cuisine" class="hero-bar-control">' +
-                    '<option value="" selected>All Cuisines &amp; Styles</option>' +
-                    '<option value="Restaurants">Restaurants</option>' +
-                    '<option value="Japanese">Japanese</option>' +
-                    '<option value="Myanmar">Myanmar</option>' +
-                    '<option value="Italian">Italian</option>' +
-                    '<option value="European">European</option>' +
-                  '</select>' +
-                  '<span class="hero-select-chevron">⌵</span>' +
+                '<div class="hero-bar-field">' +
+                  '<label for="hero-cuisine"><span class="bar-field-ico">🍴</span><span>CUISINE &amp; STYLE</span></label>' +
+                  '<div class="hero-select-wrap">' +
+                    '<select id="hero-cuisine" class="hero-bar-control">' +
+                      '<option value="" selected>All Cuisines &amp; Styles</option>' +
+                      '<option value="Restaurants">Fine Dining &amp; Bistro</option>' +
+                      '<option value="Japanese">Japanese Omakase &amp; Kaiseki</option>' +
+                      '<option value="Myanmar">Myanmar Heritage Cuisine</option>' +
+                      '<option value="Italian">Italian Trattoria &amp; Pasta</option>' +
+                      '<option value="European">French &amp; Modern European</option>' +
+                    '</select>' +
+                    '<span class="hero-select-chevron">⌵</span>' +
+                  '</div>' +
                 '</div>' +
-              '</div>' +
-              '<div class="hero-bar-field">' +
-                '<label for="hero-date"><span class="bar-field-ico">📅</span><span>DATE</span></label>' +
-                '<div class="hero-select-wrap">' +
-                  '<select id="hero-date" class="hero-bar-control">' + heroDateOptions() + '</select>' +
-                  '<span class="hero-select-chevron">⌵</span>' +
+                '<div class="hero-bar-field">' +
+                  '<label for="hero-date"><span class="bar-field-ico">📅</span><span>DATE</span></label>' +
+                  '<div class="hero-select-wrap">' +
+                    '<select id="hero-date" class="hero-bar-control">' + heroDateOptions() + '</select>' +
+                    '<span class="hero-select-chevron">⌵</span>' +
+                  '</div>' +
                 '</div>' +
-              '</div>' +
-              '<div class="hero-bar-field">' +
-                '<label for="hero-guests"><span class="bar-field-ico">👥</span><span>GUESTS</span></label>' +
-                '<div class="hero-select-wrap">' +
-                  '<select id="hero-guests" class="hero-bar-control">' +
-                    '<option value="1 Guest">1 Guest (Table)</option>' +
-                    '<option value="2 Guests" selected>2 Guests (Table)</option>' +
-                    '<option value="3 Guests">3 Guests (Table)</option>' +
-                    '<option value="4 Guests">4 Guests (Table)</option>' +
-                    '<option value="6 Guests">6 Guests (Table)</option>' +
-                    '<option value="8+ Guests">8+ Guests (Table)</option>' +
-                  '</select>' +
-                  '<span class="hero-select-chevron">⌵</span>' +
+                '<div class="hero-bar-field">' +
+                  '<label for="hero-guests"><span class="bar-field-ico">👥</span><span>PARTY SIZE</span></label>' +
+                  '<div class="hero-select-wrap">' +
+                    '<select id="hero-guests" class="hero-bar-control">' +
+                      '<option value="1 Guest">1 Guest (Table)</option>' +
+                      '<option value="2 Guests" selected>2 Guests (Table)</option>' +
+                      '<option value="3 Guests">3 Guests (Table)</option>' +
+                      '<option value="4 Guests">4 Guests (Table)</option>' +
+                      '<option value="6 Guests">6 Guests (Private Dining)</option>' +
+                      '<option value="8+ Guests">8+ Guests (Celebration)</option>' +
+                    '</select>' +
+                    '<span class="hero-select-chevron">⌵</span>' +
+                  '</div>' +
                 '</div>' +
-              '</div>' +
-               '<button class="hero-bar-submit" type="submit">' + RH.icon('search', 'icon-sm') + '<span>Search Tables</span></button>' +
-            '</form>' +
+                '<button class="hero-bar-submit" type="submit">' + RH.icon('search', 'icon-sm') + '<span>Find Table</span></button>' +
+              '</form>' +
             '</div>' +
 
-          '</div>' +
-
-          '<div class="hero-curve" aria-hidden="true">' +
-            '<svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">' +
-              '<path d="M0,70 L0,38 C360,2 1080,2 1440,38 L1440,70 Z" fill="var(--bg-page)"></path>' +
-            '</svg>' +
           '</div>' +
 
         '</section>' +
-
-        /* ===== LOGIN CTA (shown when not logged in) ===== */
-        (!store.get('isLoggedIn') && !store.get('loginCtaDismissed') ?
-          '<section class="login-cta-banner" style="position:relative;background:linear-gradient(135deg,#7A1F2B 0%,#5C141E 100%);color:#fff;padding:24px 20px;margin:0 auto;max-width:960px;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">' +
-            '<button type="button" class="login-cta-close" data-login-cta-close aria-label="Dismiss sign-in prompt" style="position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;border:none;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .15s;">' + RH.icon('x', 'icon-sm') + '</button>' +
-            '<div style="display:flex;align-items:center;gap:14px;min-width:0;padding-right:28px;">' +
-              '<span style="font-size:36px;">🔐</span>' +
-              '<div style="min-width:0;">' +
-                '<h3 style="margin:0;font-size:18px;font-weight:700;color:#fff;">Sign in to unlock exclusive perks</h3>' +
-                '<p style="margin:4px 0 0;font-size:13px;color:rgba(255,255,255,.8);">VIP concierge tables, instant booking, personalized recommendations & more.</p>' +
-              '</div>' +
-            '</div>' +
-            '<button class="btn btn-gold" data-nav="U10" style="white-space:nowrap;">' + RH.icon('log-in', 'icon-sm') + '<span>Sign In</span></button>' +
-          '</section>'
-        : '') +
 
         /* ===== CHEF SIGNATURE DISHES ===== */
         '<section class="chef-dishes-section" id="chef-picks">' +
@@ -571,16 +553,6 @@
       }).join('');
 
       /* ---------------- bindings ---------------- */
-
-      /* Login CTA dismiss */
-      var loginCtaClose = root.querySelector('[data-login-cta-close]');
-      if (loginCtaClose) {
-        loginCtaClose.addEventListener('click', function () {
-          RH.store.patch({ loginCtaDismissed: true });
-          var banner = root.querySelector('.login-cta-banner');
-          if (banner && banner.parentNode) banner.parentNode.removeChild(banner);
-        });
-      }
 
       /* Hero search → U02 with the selected search context */
       document.getElementById('hero-search').addEventListener('submit', function (e) {

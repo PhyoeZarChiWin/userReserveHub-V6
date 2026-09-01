@@ -1,5 +1,5 @@
 /* ReserveHub — PWA Service Worker */
-const CACHE_NAME = 'reservehub-cache-v2';
+const CACHE_NAME = 'reservehub-cache-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -30,6 +30,7 @@ const ASSETS_TO_CACHE = [
   './js/u09-booking-detail.js',
   './js/u10-login.js',
   './js/u11-register.js',
+  './js/u12-password-reset.js',
   './js/u20-account-settings.js',
   './js/app.js'
 ];
@@ -60,31 +61,53 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const request = event.request;
-  // Handle HTTP GET requests
+  // Handle HTTP GET requests only
   if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  const isScript = url.pathname.endsWith('.js');
 
   event.respondWith(
     caches.match(request).then((cachedResponse) => {
       if (cachedResponse) {
+        // Guard against corrupt cache entries where text/html was stored for a .js file
+        if (isScript) {
+          const contentType = cachedResponse.headers.get('content-type') || '';
+          if (contentType.includes('text/html')) {
+            caches.open(CACHE_NAME).then((c) => c.delete(request));
+            return fetch(request);
+          }
+        }
+
         // Fetch in background to revalidate cache
         fetch(request).then((networkResponse) => {
           if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, networkResponse.clone()));
+            const ct = networkResponse.headers.get('content-type') || '';
+            if (!isScript || !ct.includes('text/html')) {
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, networkResponse.clone()));
+            }
           }
         }).catch(() => {});
         return cachedResponse;
       }
+
       return fetch(request).then((response) => {
         if (!response || response.status !== 200 || response.type !== 'basic') {
           return response;
         }
+        const ct = response.headers.get('content-type') || '';
+        // Never cache HTML responses for .js requests
+        if (isScript && ct.includes('text/html')) {
+          return response;
+        }
+
         const responseToCache = response.clone();
         caches.open(CACHE_NAME).then((cache) => {
           cache.put(request, responseToCache);
         });
         return response;
       }).catch(() => {
-        // Fallback to cached index.html for navigation requests
+        // Fallback only for HTML navigation requests
         if (request.mode === 'navigate') {
           return caches.match('./index.html');
         }

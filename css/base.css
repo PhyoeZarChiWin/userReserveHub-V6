@@ -55,7 +55,7 @@ h4 { font-size: var(--fs-xl); font-weight: 600; letter-spacing: -0.01em; line-he
 p { margin: 0; }
 ul { margin: 0; padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
-::selection { background: rgba(122, 31, 43, 0.2); color: var(--burgundy); }
+::selection { background: rgba(234, 88, 12, 0.2); color: var(--burgundy); }
 
 .icon { width: 16px; height: 16px; flex: none; }
 .icon-sm { width: 14px; height: 14px; }

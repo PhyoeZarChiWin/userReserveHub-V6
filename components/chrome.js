@@ -130,7 +130,10 @@
 
     var announceHtml = st.get('announceDismissed') ? '' :
       '<div class="announce-bar" id="announce-bar">' +
-        '<span class="announce-body"><span style="display:inline-flex;align-items:center;gap:6px;vertical-align:middle;color:var(--gold);font-weight:700;">' + RH.icon('sparkles', 'icon-sm') + 'Special Dining Privilege:</span>&nbsp;Get 20% off lunch bookings across Yangon &amp; Mandalay with code <strong class="t-gold">LUNCH20</strong></span>' +
+        '<div class="announce-body">' +
+          '<span class="announce-tag">' + RH.icon('sparkles', 'icon-sm') + 'Special Dining Privilege:</span>' +
+          '<span class="announce-text">Get 20% off lunch bookings <span class="announce-loc">across Yangon &amp; Mandalay </span>with code <strong class="announce-code">LUNCH20</strong></span>' +
+        '</div>' +
         '<button type="button" class="announce-close" id="announce-close" aria-label="Close announcement">' + RH.icon('x', 'icon-sm') + '</button>' +
       '</div>';
 
@@ -145,7 +148,7 @@
       announceHtml +
       '<div class="container"><div class="header-main">' +
         '<button class="brand" data-nav="U01" aria-label="ReserveHub home">' +
-          '<span class="brand-logo"><span>R</span></span>' +
+          '<img class="brand-logo" src="assets/images/logo.svg" alt="ReserveHub Logo" width="36" height="36">' +
           '<span class="brand-name">Reserve<em>Hub</em></span>' +
         '</button>' +
         '<nav class="nav-links">' +
@@ -304,16 +307,12 @@
       '<div class="site-footer"><div class="container">' +
         '<div class="footer-grid">' +
           '<div>' +
-            '<div class="footer-brand-row"><span class="footer-mark">R</span>' +
-              '<span class="brand-name" style="color:#fff;">Reserve<em style="color:var(--gold);">Hub</em></span></div>' +
+            '<div class="footer-brand-row">' +
+              '<img class="footer-mark" src="assets/images/logo.svg" alt="ReserveHub Logo" width="34" height="34">' +
+              '<span class="brand-name" style="color:#fff;">Reserve<em style="color:#FF9A3D;">Hub</em></span>' +
+            '</div>' +
             '<p style="line-height:1.6;max-width:380px;">The premier reservation and venue concierge for fine dining, luxury event halls, private boardrooms, and curated culinary experiences.</p>' +
             '<p class="footer-note">' + RH.icon('shield-check') + '<span>100% Instant Confirmation &amp; Verified Partner Venues</span></p>' +
-            '<div style="margin-top:16px;">' +
-              '<button type="button" class="btn btn-outline btn-sm" data-open-favorites style="color:#FAF7F2;border-color:rgba(255,255,255,0.25);font-size:13px;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:var(--r-md);">' +
-                '<span style="color:#F43F5E;display:inline-flex;">' + RH.icon('heart', 'icon-sm', { filled: true }) + '</span>' +
-                '<span>Saved Tables &amp; Favorites (' + savedCount + ')</span>' +
-              '</button>' +
-            '</div>' +
           '</div>' +
           '<div class="footer-col"><h3>Explore</h3><ul>' +
             '<li><button data-cat-nav="Restaurants">Fine Dining &amp; Restaurants</button></li>' +

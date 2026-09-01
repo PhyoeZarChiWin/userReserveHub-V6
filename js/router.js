@@ -93,6 +93,7 @@
       RH.router.runCleanups();
       var def = routes[id];
       outlet.innerHTML = '';
+      outlet.classList.toggle('has-hero', id === 'U01');
       def.render(outlet, RH.store.get('params') || {});
       document.title = 'ReserveHub — ' + def.title;
       RH.renderNavbar();

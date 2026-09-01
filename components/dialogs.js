@@ -59,9 +59,9 @@
   RH.openDiningPassModal = function (booking) {
     var b = booking;
     RH.openModal(
-      '<div style="background:linear-gradient(90deg,#4A121A,#7A1F2B 50%,#5C141E);color:#fff;padding:20px;position:relative;">' +
-        '<button class="modal-close" data-modal-close style="position:absolute;top:14px;right:14px;color:rgba(255,255,255,.7);background:rgba(255,255,255,.1);padding:6px;border-radius:50%;">' + RH.icon('x', 'icon-sm') + '</button>' +
-        '<div class="spot-label" style="display:flex;align-items:center;gap:6px;color:#D4A373;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;">' + RH.icon('sparkles', 'icon-sm') + ' VIP Dining Boarding Pass</div>' +
+      '<div style="background:linear-gradient(135deg, #EA580C 0%, #FF7A00 100%);color:#fff;padding:20px;position:relative;">' +
+        '<button class="modal-close" data-modal-close style="position:absolute;top:14px;right:14px;color:rgba(255,255,255,.9);background:rgba(0,0,0,.15);border:none;padding:6px;border-radius:50%;cursor:pointer;">' + RH.icon('x', 'icon-sm') + '</button>' +
+        '<div class="spot-label" style="display:flex;align-items:center;gap:6px;color:#FFE066;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;">' + RH.icon('sparkles', 'icon-sm') + ' VIP Dining Boarding Pass</div>' +
         '<h2 style="font-size:20px;font-weight:900;color:#fff;">' + b.venueName + '</h2>' +
         '<p style="font-size:12px;color:rgba(255,255,255,.8);margin-top:2px;">' + b.location + '</p>' +
       '</div>' +
@@ -243,7 +243,7 @@
             '<button type="button" class="mb-tab-btn' + (activeTab === 'Past' ? ' is-active' : '') + '" data-mb-tab="Past">Past</button>' +
             '<button type="button" class="mb-tab-btn' + (activeTab === 'All' ? ' is-active' : '') + '" data-mb-tab="All">All</button>' +
           '</div>' +
-          '<button type="button" class="btn btn-primary btn-sm" id="mb-btn-new" style="background:#7A1F2B;color:#FFF;font-weight:700;padding:7px 14px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;">' +
+          '<button type="button" class="btn btn-primary btn-sm" id="mb-btn-new" style="background:linear-gradient(135deg, #EA580C 0%, #FF7A00 100%);color:#FFF;font-weight:700;padding:8px 16px;border-radius:10px;border:none;box-shadow:0 3px 10px rgba(234,88,12,0.3);display:inline-flex;align-items:center;gap:6px;cursor:pointer;">' +
             '+ Book New Table' +
           '</button>' +
         '</div>';
@@ -254,7 +254,7 @@
             '<div class="empty-ico">' + RH.icon('calendar', 'icon-lg') + '</div>' +
             '<h3 style="font-size:16px;font-weight:700;margin-top:8px;">No ' + activeTab.toLowerCase() + ' reservations</h3>' +
             '<p style="color:#64748B;font-size:13px;margin-top:4px;">You have no ' + activeTab.toLowerCase() + ' dining tables scheduled.</p>' +
-            '<button class="btn btn-primary btn-sm" id="mb-empty-book" style="margin-top:12px;background:#7A1F2B;">Explore Fine Dining</button>' +
+            '<button class="btn btn-primary btn-sm" id="mb-empty-book" style="margin-top:12px;background:linear-gradient(135deg, #EA580C 0%, #FF7A00 100%);border:none;box-shadow:0 3px 10px rgba(234,88,12,0.3);">Explore Fine Dining</button>' +
           '</div>';
       }
 
@@ -297,7 +297,7 @@
                 '</button>' +
               '</div>' +
               (b.status === 'Completed' || b.status === 'Cancelled'
-                ? '<button type="button" class="btn btn-sm" data-mb-rebook="' + b.id + '" style="background:#7A1F2B;color:#FFF;font-size:11px;font-weight:700;padding:4px 10px;border-radius:8px;">Rebook</button>'
+                ? '<button type="button" class="btn btn-sm" data-mb-rebook="' + b.id + '" style="background:linear-gradient(135deg, #EA580C 0%, #FF7A00 100%);color:#FFF;font-size:12px;font-weight:700;padding:6px 14px;border-radius:8px;border:none;cursor:pointer;box-shadow:0 2px 8px rgba(234,88,12,0.25);">Rebook</button>'
                 : '') +
             '</div>' +
 
@@ -512,6 +512,86 @@
 
   RH.closeActiveModal = function () {
     if (RH._activeModalClose) RH._activeModalClose();
+  };
+
+  /* ---------------- Sign In Exclusive Perks Modal ---------------- */
+  RH.openSignInPerksModal = function (onDismiss) {
+    var modalObj = RH.openModal(
+      '<div style="background:linear-gradient(135deg, #EA580C 0%, #FF7A00 100%);color:#fff;padding:18px 20px 16px;position:relative;border-bottom:1px solid rgba(255,255,255,0.25);">' +
+        '<button type="button" class="modal-close" data-modal-close aria-label="Close modal" style="position:absolute;top:12px;right:12px;color:rgba(255,255,255,.9);background:rgba(0,0,0,.15);border:none;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s;">' + RH.icon('x', 'icon-sm') + '</button>' +
+        '<div style="display:inline-flex;align-items:center;gap:5px;background:rgba(0,0,0,0.18);border:1px solid rgba(255,255,255,0.3);color:#FFE066;padding:2px 8px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px;">' +
+        RH.icon('sparkles', 'icon-sm') + ' Member Privileges' +
+        '</div>' +
+        '<h3 style="margin:0;font-size:18px;font-weight:800;color:#FFFFFF;line-height:1.2;letter-spacing:-0.01em;">Sign in to unlock exclusive perks</h3>' +
+        '<p style="margin:4px 0 0;font-size:12.5px;color:rgba(255,255,255,0.92);line-height:1.35;">Enjoy priority table reservations, special discounts, and instant bookings.</p>' +
+      '</div>' +
+      '<div class="modal-body stack" style="gap:10px;padding:14px 18px 16px;">' +
+        '<div style="display:grid;gap:8px;">' +
+          '<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:#FFF8F3;border:1px solid #FFE4D4;border-radius:10px;">' +
+            '<span style="font-size:18px;line-height:1;">👑</span>' +
+            '<div style="min-width:0;flex:1;">' +
+              '<span style="font-size:12.5px;font-weight:700;color:#2B2D42;">VIP Table Allocation</span>' +
+              '<span style="display:block;font-size:11px;color:#718096;">Prime tables held exclusively for members</span>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:#FFF8F3;border:1px solid #FFE4D4;border-radius:10px;">' +
+            '<span style="font-size:18px;line-height:1;">⚡</span>' +
+            '<div style="min-width:0;flex:1;">' +
+              '<span style="font-size:12.5px;font-weight:700;color:#2B2D42;">Instant Booking Confirmation</span>' +
+              '<span style="display:block;font-size:11px;color:#718096;">Zero-wait bookings with priority host check-in</span>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:#FFF8F3;border:1px solid #FFE4D4;border-radius:10px;">' +
+            '<span style="font-size:18px;line-height:1;">🎁</span>' +
+            '<div style="min-width:0;flex:1;">' +
+              '<span style="font-size:12.5px;font-weight:700;color:#2B2D42;">Dining Privileges & Offers</span>' +
+              '<span style="display:block;font-size:11px;color:#718096;">Up to 20% off menus and chef welcome drinks</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="modal-foot" style="padding-top:4px;flex-direction:column;gap:6px;">' +
+          '<button type="button" class="btn btn-primary" id="perks-signin-btn" style="width:100%;justify-content:center;padding:10px;font-size:13px;font-weight:700;box-shadow:0 3px 10px rgba(234,88,12,0.3);">' +
+            RH.icon('log-in', 'icon-sm') + '<span>Sign In</span>' +
+          '</button>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;">' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="perks-register-btn" style="flex:1;justify-content:center;font-size:11.5px;color:var(--burgundy);font-weight:700;">Create Account</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-modal-close id="perks-dismiss-btn" style="flex:1;justify-content:center;font-size:11.5px;color:#64748B;">Maybe Later</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>',
+      {
+        wide: false,
+        onClose: function () {
+          RH.store.patch({ loginCtaDismissed: true });
+          if (onDismiss) onDismiss();
+        }
+      }
+    );
+
+    var signinBtn = document.getElementById('perks-signin-btn');
+    if (signinBtn) {
+      signinBtn.addEventListener('click', function () {
+        modalObj.close();
+        RH.router.navigate('U10');
+      });
+    }
+
+    var registerBtn = document.getElementById('perks-register-btn');
+    if (registerBtn) {
+      registerBtn.addEventListener('click', function () {
+        modalObj.close();
+        RH.router.navigate('U11');
+      });
+    }
+
+    var dismissBtn = document.getElementById('perks-dismiss-btn');
+    if (dismissBtn) {
+      dismissBtn.addEventListener('click', function () {
+        modalObj.close();
+      });
+    }
+
+    return modalObj;
   };
 })(window.RH = window.RH || {});
 

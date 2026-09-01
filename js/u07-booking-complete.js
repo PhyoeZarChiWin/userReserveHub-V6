@@ -23,20 +23,20 @@
       '<div style="max-width:640px;margin-inline:auto;" class="page anim-up">' +
 
         /* Success Header / Confirmation Banner */
-        '<section class="success-hero" style="border-radius:var(--r-xl);padding:32px 20px;text-align:center;">' +
-          '<div class="success-check" style="width:64px;height:64px;margin:0 auto 16px;background:#047857;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 24px rgba(4,120,87,0.3);">' +
-            RH.icon('check', 'icon-lg') +
+        '<section class="success-hero" style="border-radius:16px;padding:18px 16px;text-align:center;background:linear-gradient(135deg, #FF7A00 0%, #EA580C 100%);box-shadow:0 8px 24px rgba(234,88,12,0.25);">' +
+          '<div class="success-check" style="width:40px;height:40px;margin:0 auto 8px;background:#059669;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 4px 12px rgba(5,150,105,0.3);">' +
+            RH.icon('check', 'icon-sm') +
           '</div>' +
-          '<span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;border:1px solid rgba(255,255,255,0.3);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;">' +
+          '<span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;border:1px solid rgba(255,255,255,0.4);padding:2px 10px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;display:inline-block;margin-bottom:6px;">' +
             '✓ Instant Confirmation' +
           '</span>' +
-          '<h1 class="black" style="font-size:26px;color:#fff;margin-top:10px;margin-bottom:6px;">Reservation Confirmed!</h1>' +
-          '<p class="small" style="color:rgba(250,247,242,.9);max-width:440px;margin:0 auto 16px;line-height:1.5;">' +
+          '<h1 class="black" style="font-size:19px;color:#fff;margin:0 0 4px;font-weight:800;letter-spacing:-0.01em;">Reservation Confirmed!</h1>' +
+          '<p class="small" style="color:rgba(255,255,255,.95);max-width:440px;margin:0 auto 10px;line-height:1.35;font-size:12px;">' +
             'Your table reservation at <strong>' + booking.venueName + '</strong> is secured. We look forward to hosting you.' +
           '</p>' +
-          '<div class="ref-card" style="display:inline-flex;align-items:center;gap:10px;background:rgba(0,0,0,0.25);border:1px dashed rgba(255,255,255,0.4);border-radius:12px;padding:10px 20px;">' +
-            '<span style="font-size:12px;color:rgba(255,255,255,0.8);">Booking Reference:</span>' +
-            '<strong style="font-size:17px;letter-spacing:1px;color:#fff;">' + booking.refNumber + '</strong>' +
+          '<div class="ref-card" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:rgba(0,0,0,0.22);border:1px dashed rgba(255,255,255,0.45);border-radius:10px;padding:6px 14px;margin-top:0;">' +
+            '<span style="font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.9);">Booking Reference:</span>' +
+            '<strong style="font-size:14px;letter-spacing:0.5px;color:#fff;font-weight:800;">' + booking.refNumber + '</strong>' +
           '</div>' +
         '</section>' +
 
